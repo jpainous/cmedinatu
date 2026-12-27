@@ -1,0 +1,3383 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="tool">
+  <meta name="design-style" content="canopy">
+  <title>Els animals vertebrats — Unitat 1 interactiva</title>
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Literata:ital,opsz,wght@0,7..72,400..700;1,7..72,400..600&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces (earth strata) */
+      --background: #faf6ef;
+      --surface-container-low: #f0eae0;
+      --surface-container: #e8e0d2;
+      --surface-container-high: #ddd3c2;
+
+      /* Ink */
+      --on-surface: #2a302b;
+      --on-surface-variant: #4a524b;
+
+      /* Lines */
+      --outline: #737872;
+      --outline-variant: #cbc5b8;
+
+      /* Accents */
+      --primary: #366948;
+      --on-primary: #ffffff;
+      --primary-container: #d8efe0;
+      --on-primary-container: #1f4d30;
+      --secondary: #5c635c;
+      --tertiary: #8f5822;
+      --tertiary-container: #f2d4a7;
+      --on-tertiary-container: #6e3f0c;
+      --error: #b83230;
+      --error-container: #fbe4e3;
+      --on-error: #ffffff;
+      --on-error-container: #7a1c1b;
+
+      /* Data series */
+      --data-1: #366948;
+      --data-2: #8f5822;
+      --data-3: #a85438;
+      --data-4: #4b6b78;
+      --data-context: #b5b0a3;
+
+      /* Semantic */
+      --positive: #286640;
+      --positive-container: #d8efe0;
+      --warning: #8f5822;
+      --warning-container: #f2d4a7;
+      --focus: var(--primary);
+
+      /* Fonts */
+      --font-headline: 'Literata', serif;
+      --font-body: 'Nunito Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Type scale (Focused Tool) */
+      --display-size: clamp(1.75rem, 1.4rem + 1.2vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+      --subhead-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+      --body-size: clamp(0.95rem, 0.92rem + 0.15vw, 1.05rem);
+      --label-size: 0.75rem;
+
+      /* Shape */
+      --rounded: 0.625rem;
+      --rounded-lg: 1rem;
+      --rounded-full: 9999px;
+
+      /* Spacing scale */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+
+      /* Style effects */
+      --shadow-soft: 0 4px 20px rgb(42 48 43 / 0.06);
+      --shadow-soft-hover: 0 8px 28px rgb(42 48 43 / 0.09);
+      --border-soft: 1px solid rgb(203 197 184 / 0.65);
+      --border-input: 1.5px solid var(--outline);
+      --focus-glow: 0 0 0 3px rgb(54 105 72 / 0.28);
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      overflow-x: clip;
+      margin: 0;
+      padding: 0;
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.62;
+    }
+    header { position: static !important; }
+    button, input, select, textarea { font-family: inherit; font-size: inherit; color: inherit; }
+
+    .page-grid {
+      display: grid;
+      gap: var(--space-lg);
+      padding: var(--space-lg);
+      max-width: 1200px;
+      margin: 0 auto;
+      overflow: hidden;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+      box-shadow: var(--focus-glow);
+    }
+
+    /* Typography */
+    h1, h2, h3, h4 {
+      font-family: var(--font-headline);
+      color: var(--on-surface);
+      margin: 0;
+      line-height: 1.15;
+    }
+    h1 { font-size: var(--display-size); font-weight: 600; letter-spacing: -0.015em; }
+    h2 { font-size: var(--headline-size); font-weight: 600; letter-spacing: -0.01em; }
+    h3 { font-size: var(--subhead-size); font-weight: 600; }
+    p { margin: 0; max-width: 65ch; }
+
+    .kicker {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--tertiary);
+      display: inline-block;
+    }
+    .mono-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--secondary);
+    }
+    .key-figure {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: clamp(1.6rem, 1.3rem + 0.8vw, 2.2rem);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.1;
+    }
+
+    /* Views */
+    .is-hidden { display: none !important; }
+
+    /* Cards (Canopy tone-stepped loam cards + single pale-leaf highlight) */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      border: 0;
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+    }
+    .card.is-interactive {
+      box-shadow: var(--shadow-soft);
+    }
+    .card.is-interactive:hover {
+      box-shadow: var(--shadow-soft-hover);
+      transform: translateY(-2px);
+    }
+    .card.is-leaf-highlight {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight h2,
+    .card.is-leaf-highlight h3,
+    .card.is-leaf-highlight .key-figure {
+      color: var(--on-primary-container);
+    }
+    .card.is-leaf-highlight .mono-label {
+      color: var(--on-primary-container);
+      opacity: 0.85;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-lg);
+      border-radius: var(--rounded);
+      border: 0;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .btn:active:not(:disabled) { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; }
+    .btn-primary {
+      background-color: var(--primary);
+      color: var(--on-primary);
+    }
+    .btn-primary:hover:not(:disabled) {
+      background-color: var(--on-primary-container);
+    }
+    .btn-secondary {
+      background-color: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .btn-secondary:hover:not(:disabled) {
+      background-color: var(--surface-container-high);
+    }
+    .btn-ochre {
+      background-color: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .btn-ochre:hover:not(:disabled) {
+      background-color: var(--tertiary);
+      color: var(--on-primary);
+    }
+    .btn-sm {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      font-size: 0.875rem;
+    }
+
+    /* Inputs & labels */
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .field-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--on-surface-variant);
+    }
+    .text-input, .select-input, .textarea-input {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-input);
+      background-color: var(--background);
+      color: var(--on-surface);
+      transition: border-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out);
+    }
+    .select-input {
+      padding-right: var(--space-xl);
+    }
+    .textarea-input {
+      min-height: 88px;
+      resize: vertical;
+    }
+
+    /* Tags & badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      padding: var(--space-xs) var(--space-sm);
+      border-radius: var(--rounded-full);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+    }
+    .badge-ochre {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .badge-leaf {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .badge-stone {
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+    }
+    .badge-error {
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Setup Screen */
+    .setup-shell {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: var(--space-xl) var(--space-lg);
+    }
+    .setup-container {
+      width: 100%;
+      max-width: 1120px;
+      margin: 0 auto;
+      display: grid;
+      gap: var(--space-lg);
+    }
+    .setup-header {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .setup-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .setup-section {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .setup-divider {
+      height: 1px;
+      background: var(--outline-variant);
+      margin: var(--space-xs) 0;
+    }
+
+    /* Group selector tiles */
+    .group-toggle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: var(--space-sm);
+    }
+    .toggle-pill {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      font-weight: 600;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .toggle-pill:hover {
+      background: var(--surface-container-high);
+    }
+    .toggle-pill[aria-pressed="true"] {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border-color: var(--primary);
+    }
+    .toggle-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: var(--rounded-full);
+      background: var(--outline-variant);
+      flex-shrink: 0;
+    }
+    .toggle-pill[aria-pressed="true"] .toggle-dot {
+      background: var(--primary);
+    }
+
+    .phase-check-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .phase-check-btn {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-md);
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--surface-container);
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .phase-check-btn[aria-pressed="true"] {
+      background: var(--background);
+      border-color: var(--primary);
+    }
+    .phase-check-title {
+      font-weight: 700;
+      display: block;
+    }
+    .phase-check-desc {
+      font-size: 0.875rem;
+      color: var(--on-surface-variant);
+      display: block;
+    }
+
+    /* Segmented control */
+    .segmented-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    /* Workspace Full-Screen Shell */
+    .workspace-shell {
+      min-height: 100vh;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      background: var(--background);
+    }
+    .workspace-topbar {
+      background: var(--surface-container-low);
+      border-bottom: var(--border-soft);
+      padding: var(--space-md) var(--space-lg);
+    }
+    .workspace-topbar-inner {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .workspace-brand {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .workspace-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    /* Canopy Almanac / Cycle Step Strip */
+    .season-strip {
+      max-width: 1360px;
+      width: 100%;
+      margin: var(--space-md) auto 0;
+      padding: 0 var(--space-lg);
+    }
+    .season-strip-bar {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm) var(--space-md);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+    .season-cells {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .step-cell {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-sm);
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container-high);
+      color: var(--on-surface-variant);
+      cursor: pointer;
+      font-weight: 500;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+    .step-cell:hover {
+      background: var(--surface-container);
+      color: var(--on-surface);
+    }
+    .step-cell.is-prep {
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+      font-weight: 700;
+    }
+    .step-cell.is-peak {
+      background: var(--primary);
+      color: var(--on-primary);
+      font-weight: 700;
+    }
+
+    /* Workspace main stage */
+    .workspace-main {
+      flex: 1;
+      width: 100%;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: var(--space-lg);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+    }
+
+    .stage-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-bottom: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    /* Two-column workspace layout */
+    .split-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: var(--space-lg);
+      align-items: start;
+    }
+    .split-grid-even {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    /* Inline feedback boxes */
+    .feedback-box {
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-left: 4px solid var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+    .feedback-box.is-warning {
+      border-left-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .feedback-box.is-error {
+      border-left-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Interactive choices */
+    .choice-list {
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .choice-btn {
+      width: 100%;
+      min-height: 44px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .choice-btn:hover:not(:disabled) {
+      background: var(--surface-container);
+      border-color: var(--outline);
+    }
+    .choice-btn.is-selected {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .choice-btn.is-correct {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .choice-btn.is-wrong {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+
+    /* Discovery SVG Stage */
+    .anatomy-stage {
+      background: var(--background);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: var(--border-soft);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+    .anatomy-svg-wrap {
+      width: 100%;
+      min-height: 260px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .anatomy-svg-wrap svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+    .hotspot-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+    .hotspot-btn {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline-variant);
+      background: var(--surface-container-low);
+      font-size: 0.875rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .hotspot-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Group Tabs in Discovery */
+    .group-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+    .group-tab {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded);
+      border: 0;
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .group-tab.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+
+    /* Classification Buckets */
+    .classify-pool {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      min-height: 68px;
+      border: var(--border-soft);
+    }
+    .animal-token {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      border: 1.5px solid var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+    .animal-token.is-picked {
+      background: var(--tertiary-container);
+      border-color: var(--tertiary);
+      color: var(--on-tertiary-container);
+    }
+    .animal-token.is-ok {
+      background: var(--primary-container);
+      border-color: var(--primary);
+      color: var(--on-primary-container);
+    }
+    .animal-token.is-bad {
+      background: var(--error-container);
+      border-color: var(--error);
+      color: var(--on-error-container);
+    }
+    .bucket-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: var(--space-md);
+    }
+    .bucket-card {
+      background: var(--surface-container);
+      border-radius: var(--rounded);
+      padding: var(--space-md);
+      border: 2px dashed var(--outline-variant);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      min-height: 160px;
+      cursor: pointer;
+    }
+    .bucket-card:hover {
+      border-color: var(--primary);
+    }
+    .bucket-items {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+    }
+
+    /* Matching Columns */
+    .match-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+    }
+    .match-list {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .match-card {
+      min-height: 48px;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--rounded);
+      background: var(--background);
+      border: 1.5px solid var(--outline-variant);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-weight: 600;
+    }
+    .match-card.is-active {
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .match-card.is-paired {
+      border-color: var(--primary);
+      background: var(--surface-container-low);
+    }
+    .match-card.is-ok {
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .match-card.is-bad {
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Fill in the blanks */
+    .word-bank {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      padding: var(--space-md);
+      background: var(--background);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+    }
+    .bank-chip {
+      min-height: 44px;
+      padding: var(--space-xs) var(--space-md);
+      border-radius: var(--rounded-full);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .bank-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .bank-chip:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+    .sentence-card {
+      background: var(--background);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border: var(--border-soft);
+      line-height: 2.1;
+    }
+    .blank-slot {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 110px;
+      min-height: 36px;
+      padding: 2px var(--space-sm);
+      margin: 0 3px;
+      border-radius: var(--rounded);
+      border: 1.5px dashed var(--outline);
+      background: var(--surface-container-low);
+      font-weight: 700;
+      cursor: pointer;
+      vertical-align: middle;
+    }
+    .blank-slot.is-filled {
+      border-style: solid;
+      border-color: var(--tertiary);
+      background: var(--tertiary-container);
+      color: var(--on-tertiary-container);
+    }
+    .blank-slot.is-ok {
+      border-style: solid;
+      border-color: var(--primary);
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+    .blank-slot.is-bad {
+      border-style: solid;
+      border-color: var(--error);
+      background: var(--error-container);
+      color: var(--on-error-container);
+    }
+
+    /* Comparison Table */
+    .table-scroll {
+      overflow-x: auto;
+      border-radius: var(--rounded);
+    }
+    .almanac-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      background: var(--background);
+    }
+    .almanac-table th {
+      background: var(--surface-container-low);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: 1.5px solid var(--outline-variant);
+      color: var(--on-surface-variant);
+    }
+    .almanac-table td {
+      padding: var(--space-sm) var(--space-md);
+      border-bottom: var(--border-soft);
+      vertical-align: top;
+      font-size: 0.9rem;
+    }
+
+    /* Footer nav */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      padding-top: var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+    }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .setup-grid, .split-grid, .split-grid-even, .match-columns {
+        grid-template-columns: 1fr;
+      }
+    }
+    @media (max-width: 640px) {
+      .setup-shell { padding: var(--space-md); }
+      .workspace-topbar { padding: var(--space-sm) var(--space-md); }
+      .season-strip { padding: 0 var(--space-md); }
+      .workspace-main { padding: var(--space-md); }
+      .segmented-row { grid-template-columns: 1fr; }
+      .card { padding: var(--space-md); }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- PANTALLA 1: CONFIGURACIÓ INICIAL -->
+  <section id="setup-screen" class="setup-shell" aria-label="Configuració inicial de l'activitat">
+    <div class="setup-container">
+      <div class="setup-header">
+        <span class="kicker">Unitat 1 · Ciències de la Naturalesa</span>
+        <h1>Els animals vertebrats: laboratori interactiu</h1>
+        <p>Un recorregut progressiu per activar el que ja saps, descobrir pas a pas els cinc grups de vertebrats i consolidar l'aprenentatge amb activitats variades.</p>
+      </div>
+
+      <div class="setup-grid">
+        <div class="card is-interactive setup-section">
+          <div>
+            <span class="mono-label">Configuració de la sessió</span>
+            <h2>Personalitza el teu itinerari</h2>
+          </div>
+
+          <div class="field-group">
+            <label class="field-label" for="cfg-name">Nom de l'alumne/a o equip (opcional)</label>
+            <input type="text" id="cfg-name" class="text-input" placeholder="Ex: Laia M. o Grup B" oninput="updateSetupName(this.value)">
+          </div>
+
+          <div class="setup-divider"></div>
+
+          <div class="field-group">
+            <span class="field-label">1. Grups de vertebrats inclosos</span>
+            <div class="group-toggle-grid" id="cfg-groups-grid"></div>
+            <div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="selectAllGroups()">Selecciona tots els grups</button>
+            </div>
+          </div>
+
+          <div class="setup-divider"></div>
+
+          <div class="field-group">
+            <span class="field-label">2. Fases de l'itinerari progressiu</span>
+            <div class="phase-check-list" id="cfg-phases-list"></div>
+          </div>
+
+          <div class="setup-divider"></div>
+
+          <div class="field-group">
+            <span class="field-label">3. Nivell d'acompanyament</span>
+            <div class="segmented-row" id="cfg-support-row">
+              <button type="button" class="toggle-pill" id="support-guided" aria-pressed="true" onclick="setSupportMode('guided')">
+                <span class="toggle-dot"></span>
+                <span>Acompanyat (amb pistes)</span>
+              </button>
+              <button type="button" class="toggle-pill" id="support-autonomous" aria-pressed="false" onclick="setSupportMode('autonomous')">
+                <span class="toggle-dot"></span>
+                <span>Autònom (sense pistes)</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="setup-validation-msg" class="feedback-box is-error is-hidden" role="alert"></div>
+        </div>
+
+        <aside class="card is-leaf-highlight setup-section" aria-label="Resum de la configuració">
+          <div>
+            <span class="mono-label">Resum preparat</span>
+            <h2 id="setup-summary-title">Itinerari complet</h2>
+          </div>
+
+          <div>
+            <span class="mono-label">Progrés actual</span>
+            <div class="key-figure" id="setup-progress-figure">0%</div>
+            <p id="setup-progress-caption">Encara no has començat cap fase. Prem el botó per obrir l'àrea de treball a pantalla completa.</p>
+          </div>
+
+          <div id="setup-selected-pills" class="hotspot-chips"></div>
+
+          <div class="setup-divider"></div>
+
+          <div class="setup-section">
+            <button type="button" class="btn btn-primary" onclick="startWorkspace()">
+              <span data-lucide="maximize-2" aria-hidden="true"></span>
+              <span id="start-btn-label">Començar l'activitat</span>
+            </button>
+            <button type="button" class="btn btn-secondary" id="reset-progress-btn" onclick="handleResetProgress(this)">
+              Reiniciar progrés desat
+            </button>
+          </div>
+
+          <p class="mono-label" style="margin-top: var(--space-xs);">Font base: Unitat 1 · Els animals vertebrats (Peixos, Amfibis, Rèptils, Ocells i Mamífers).</p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- PANTALLA 2: ÀREA DE TREBALL A PANTALLA COMPLETA -->
+  <section id="workspace-screen" class="workspace-shell is-hidden" aria-label="Àrea de treball interactiva">
+    <header class="workspace-topbar">
+      <div class="workspace-topbar-inner">
+        <div class="workspace-brand">
+          <span class="kicker" id="ws-kicker">Unitat 1 · Els animals vertebrats</span>
+          <h2 id="ws-title">Àrea de treball</h2>
+        </div>
+
+        <div class="workspace-actions">
+          <span class="badge badge-leaf" id="ws-score-badge">0 punts</span>
+          <span class="badge badge-ochre" id="ws-mode-badge">Mode acompanyat</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="returnToSetup()">
+            <span data-lucide="sliders-horizontal" aria-hidden="true"></span>
+            <span>Configuració</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <nav class="season-strip" aria-label="Navegació per fases i activitats">
+      <div class="season-strip-bar">
+        <span class="mono-label">Progrés de la unitat</span>
+        <div class="season-cells" id="step-strip-cells"></div>
+      </div>
+    </nav>
+
+    <main class="workspace-main" id="workspace-main"></main>
+  </section>
+
+  <api-shim></api-shim>
+
+  <script>
+    /* =========================================================================
+       1. DADES DE LA FONT (100% basat en el text font de la Unitat 1)
+       ========================================================================= */
+    const VERTEBRATE_GROUPS = [
+      { id: `peixos`, name: `Peixos`, color: `--data-4`, shortDesc: `Cos en forma de fus, escates independents, brànquies i aletes.` },
+      { id: `amfibis`, name: `Amfibis`, color: `--data-1`, shortDesc: `Pell nua i humida, metamorfosi, respiració branquial/pulmonar/cutània.` },
+      { id: `reptils`, name: `Rèptils`, color: `--data-2`, shortDesc: `Escates soldades, temperatura variable (prenen el sol), muda.` },
+      { id: `ocells`, name: `Ocells`, color: `--data-3`, shortDesc: `Plomes, bec sense dents, ales, pap i pedrer, temperatura constant.` },
+      { id: `mamifers`, name: `Mamífers`, color: `--primary`, shortDesc: `Pèl, glàndules mamàries, dents diferenciades, majoria vivípars.` }
+    ];
+
+    const PHASE_OPTIONS = [
+      { id: `phase1`, title: `Fase 1 · Què en saps de...?`, desc: `Activació de coneixements previs i mites sobre els vertebrats.` },
+      { id: `phase2`, title: `Fase 2 · Descobriment guiat pas a pas`, desc: `Esquemes anatòmics interactius, deduccions i observació del lluç i l'ornitorrinc.` },
+      { id: `phase3`, title: `Fase 3 · Activitats de consolidació`, desc: `Reconeixement de parts, classificació, associació, completar frases i qüestionari.` }
+    ];
+
+    const STEP_DEFS = [
+      { id: `f1`, phase: `phase1`, label: `F1 · Què en saps?` },
+      { id: `f2`, phase: `phase2`, label: `F2 · Descobriment` },
+      { id: `f3_parts`, phase: `phase3`, label: `3.1 Parts` },
+      { id: `f3_classify`, phase: `phase3`, label: `3.2 Classificació` },
+      { id: `f3_match`, phase: `phase3`, label: `3.3 Associació` },
+      { id: `f3_blanks`, phase: `phase3`, label: `3.4 Frases` },
+      { id: `f3_quiz`, phase: `phase3`, label: `3.5 Qüestionari i síntesi` }
+    ];
+
+    const MYTH_QUESTIONS = [
+      {
+        id: `m1`,
+        statement: `Les balenes i els dofins tenen respiració branquial perquè viuen sempre dins l'aigua.`,
+        answer: false,
+        explain: `Fals. Tot i viure a l'aigua, són mamífers: tenen respiració pulmonar i han de sortir a la superfície per agafar i expulsar aire per l'espiracle.`
+      },
+      {
+        id: `m2`,
+        statement: `Les serps no tenen potes, però sí que tenen esquelet ossi i una columna vertebral amb moltes vèrtebres.`,
+        answer: true,
+        explain: `Cert. Les serps són rèptils vertebrats: tenen un cos allargat amb columna vertebral des del crani fins a la punta de la cua i costelles.`
+      },
+      {
+        id: `m3`,
+        statement: `Els amfibis respiren de la mateixa manera quan són capgrossos que quan són adults.`,
+        answer: false,
+        explain: `Fals. Les larves (capgrossos) són aquàtiques i tenen respiració branquial; en fer la metamorfosi desenvolupen pulmons i respiren també per la pell humida (respiració pulmonar i cutània).`
+      },
+      {
+        id: `m4`,
+        statement: `Tots els mamífers neixen del ventre de la mare sense excepció.`,
+        answer: false,
+        explain: `Fals. Gairebé tots són vivípars, però l'ornitorrinc és un mamífer ovípar: pon 2 o 3 ous sota terra i, un cop neixen les cries, mamen llet materna.`
+      },
+      {
+        id: `m5`,
+        statement: `Els ocells no tenen dents: estoven l'aliment al pap i el trituren al pedrer amb l'ajuda de pedretes.`,
+        answer: true,
+        explain: `Cert. Els ocells s'empassen l'aliment sencer o el trossegen amb el bec, l'estoven al pap i el trituren al pedrer de parets musculoses.`
+      }
+    ];
+
+    const DISCOVERY_DATA = {
+      peixos: {
+        title: `Els peixos`,
+        subtitle: `Adaptats a la vida aquàtica: cos en forma de fus, escates independents i respiració branquial.`,
+        parts: [
+          { id: `ull`, label: `Ull sense parpelles`, x: 112, y: 112, desc: `Tenen dos ulls sense parpelles que sempre estan oberts.` },
+          { id: `orifici`, label: `Orifici nasal`, x: 82, y: 120, desc: `Dos orificis nasals al cap (sense coll que el separi del tronc).` },
+          { id: `opercle`, label: `Opercle (brànquies)`, x: 158, y: 132, desc: `Separa el cap del tronc. Sota l'opercle hi ha les brànquies vermelles per on surt l'aigua i passa l'oxigen a la sang.` },
+          { id: `dorsal`, label: `Aleta dorsal`, x: 255, y: 60, desc: `Situada al tronc; ajuda a mantenir l'equilibri i dirigir el nedar.` },
+          { id: `pectoral`, label: `Aleta pectoral`, x: 185, y: 158, desc: `Dues aletes pectorals (extremitats anteriors o superiors) que impulsen el peix per l'aigua.` },
+          { id: `pelviana`, label: `Aleta pelviana`, x: 265, y: 190, desc: `Dues aletes pelvianes o ventrals (extremitats posteriors o inferiors) per impulsar-se.` },
+          { id: `anal`, label: `Aleta anal`, x: 345, y: 182, desc: `Aleta impar situada a la part inferior abans de la cua; ajuda en l'equilibri.` },
+          { id: `caudal`, label: `Aleta caudal`, x: 455, y: 125, desc: `Situada al final de la cua; la columna vertebral arriba des del crani fins aquí.` }
+        ],
+        steps: [
+          {
+            kicker: `Pas 1 · Com són`,
+            question: `Com són les escates dels peixos i per a què els serveixen?`,
+            hint: `Pista: pensa en si estan soldades o separades entre si.`,
+            options: [
+              `Són escates independents entre si que els protegeixen i ajuden a lliscar per l'aigua.`,
+              `Són escates soldades que han de mudar cada any per poder créixer.`,
+              `No tenen escates, sinó pell nua amb glàndules.`
+            ],
+            correct: 0,
+            explain: `Exacte! Les escates dels peixos (com es veu en observar un lluç) són independents entre si, a diferència de les dels rèptils.`
+          },
+          {
+            kicker: `Pas 2 · Com neixen i on viuen`,
+            question: `Com s'anomenen els peixos petits que surten de les larves quan els peixos ovípars ponen ous a l'aigua?`,
+            hint: `Pista: exemple de la truita al text font; també hi ha peixos ovovivípars com el guppy.`,
+            options: [`Capgrossos`, `Alevins`, `Pollets`],
+            correct: 1,
+            explain: `Correcte! De les larves neixen els alevins. Alguns peixos, com el guppy, són ovovivípars (els ous es desenvolupen en una bossa a la panxa).`
+          },
+          {
+            kicker: `Pas 3 · Què mengen i com respiren`,
+            question: `Per a què serveixen les dents dels peixos i com funciona la respiració branquial?`,
+            hint: `Pista: observa el camí de l'aigua entra per la boca i surt per l'opercle.`,
+            options: [
+              `Per mastegar l'aliment; respiren agafant aire de la superfície.`,
+              `Per retenir les preses perquè no s'escapin; l'aigua entra per la boca i surt per l'opercle passant per les brànquies.`,
+              `No tenen dents; respiren per la pell.`
+            ],
+            correct: 1,
+            explain: `Molt bé! Les dents no masteguen, retenen les preses. Les brànquies (membranes vermelles) passen l'oxigen de l'aigua a la sang.`
+          }
+        ],
+        specialTitle: `Observació guiada d'un lluç`,
+        specialBody: `Si observes un lluç: té el cos en forma de fus, ulls sense parpelles, no té coll i entre el cap i el cos hi ha l'opercle. Si aixeques l'opercle veuràs les brànquies vermelles (per la sang) i comprovaràs que es comuniquen directament amb la boca!`
+      },
+      amfibis: {
+        title: `Els amfibis`,
+        subtitle: `Doble vida entre l'aigua i la terra: pell nua humida, metamorfosi i doble respiració d'adults.`,
+        parts: [
+          { id: `ull_a`, label: `Ull amb parpella`, x: 145, y: 88, desc: `Dos ulls que sobresurten, protegits per dues parpelles.` },
+          { id: `timpa_a`, label: `Membrana del timpà`, x: 178, y: 102, desc: `Situada darrere els ulls; els permet percebre els sons.` },
+          { id: `pell_a`, label: `Pell lliscosa i humida`, x: 255, y: 112, desc: `Cos recobert d'una pell nua amb glàndules que la humitegen per permetre la respiració cutània.` },
+          { id: `ant_a`, label: `Extremitat anterior`, x: 195, y: 175, desc: `Quatre extremitats o potes que surten del tronc (no tenen coll).` },
+          { id: `post_a`, label: `Extremitat posterior`, x: 350, y: 168, desc: `En granotes i gripaus, les potes del darrere són més desenvolupades per poder saltar.` }
+        ],
+        steps: [
+          {
+            kicker: `Pas 1 · Com són`,
+            question: `Quina diferència hi ha entre la salamandra/tritó i la granota/gripau pel que fa a la cua i al desplaçament?`,
+            hint: `Pista: pensa en com caminen per terra i si conserven la cua després de la metamorfosi.`,
+            options: [
+              `Les salamandres i tritons tenen cua i repten per terra; granotes i gripaus no tenen cua d'adults i salten.`,
+              `Les granotes tenen cua i els tritons salten.`,
+              `Cap amfibi té cua en tota la seva vida.`
+            ],
+            correct: 0,
+            explain: `Exacte! Tots els amfibis adults tenen 4 potes i temperatura variable, però granotes i gripaus perden la cua en la metamorfosi.`
+          },
+          {
+            kicker: `Pas 2 · Com neixen i on viuen`,
+            question: `Per què els amfibis adults han de viure sempre a prop de l'aigua?`,
+            hint: `Pista: recorda com respiren a través dels porus de la pell.`,
+            options: [
+              `Perquè només mengen algues de l'estany.`,
+              `Perquè s'hi han de submergir sovint per mantenir la pell humida i poder respirar-hi.`,
+              `Perquè no tenen potes per caminar per terra.`
+            ],
+            correct: 1,
+            explain: `Molt bé! La pell ha d'estar humida tant per protegir-se com per fer la respiració cutània.`
+          },
+          {
+            kicker: `Pas 3 · Què mengen i com respiren`,
+            question: `Com canvia l'alimentació i la respiració des que són capgrossos fins que són adults?`,
+            hint: `Pista: compara larva aquàtica amb adult terrestre.`,
+            options: [
+              `Les larves són carnívores i tenen pulmons; els adults són herbívors.`,
+              `Les larves són herbívores i tenen respiració branquial; els adults són carnívors (insectes/cucs amb llengua enganxosa) i tenen respiració pulmonar i cutània.`,
+              `Sempre són herbívors i respiren per brànquies.`
+            ],
+            correct: 1,
+            explain: `Brillant! La metamorfosi transforma un capgròs aquàtic herbívor amb brànquies en un adult carnívor amb pulmons i respiració cutània.`
+          }
+        ],
+        specialTitle: `Cicle de la metamorfosi`,
+        specialBody: `1) Ous a l'aigua (ovípars) → 2) Capgròs (larva aquàtica, herbívora, respiració branquial) → 3) Metamorfosi (canvis corporals) → 4) Adult (4 potes, carnívor, respiració pulmonar i cutània).`
+      },
+      reptils: {
+        title: `Els rèptils`,
+        subtitle: `Escates soldades, muda de la pell, coll diferenciador i temperatura variable depenent del sol.`,
+        parts: [
+          { id: `orificis_r`, label: `Orificis nasals i boca`, x: 75, y: 122, desc: `Boca grossa i dos orificis nasals per on agafen aire fins als pulmons.` },
+          { id: `ull_r`, label: `Ull amb parpella i timpà`, x: 112, y: 108, desc: `Dos ulls amb parpelles i, darrere d'aquests, les membranes del timpà.` },
+          { id: `coll_r`, label: `Coll`, x: 148, y: 122, desc: `A diferència dels peixos i amfibis, els rèptils tenen coll que separa el cap del tronc.` },
+          { id: `escates_r`, label: `Escates soldades (muda)`, x: 248, y: 118, desc: `Cos cobert d'escates soldades entre si (les tortugues tenen closca dura). Com que la pell és rígida, fan la muda.` },
+          { id: `potes_r`, label: `Quatre potes curtes`, x: 215, y: 175, desc: `La majoria tenen quatre potes curtes (tot i que les serps no en tenen) i es desplacen reptant.` },
+          { id: `cua_r`, label: `Cua allargada`, x: 420, y: 145, desc: `Columna vertebral amb moltes vèrtebres des del crani fins a la punta de la cua.` }
+        ],
+        steps: [
+          {
+            kicker: `Pas 1 · Com són`,
+            question: `Per què els rèptils han de fer la muda a mesura que van creixent?`,
+            hint: `Pista: pensa en com és la seva pell coberta d'escates soldades.`,
+            options: [
+              `Perquè en ser rígida no pot créixer i arriba un moment que se'ls fa petita.`,
+              `Perquè canvien de color segons l'estació.`,
+              `Perquè han de mantenir la pell humida com les granotes.`
+            ],
+            correct: 0,
+            explain: `Correcte! A diferència dels peixos, les escates dels rèptils estan soldades formant una pell rígida que cal mudar per créixer.`
+          },
+          {
+            kicker: `Pas 2 · Temperatura i reproducció`,
+            question: `Per què sovint veiem sargantanes prenent el sol sobre les pedres?`,
+            hint: `Pista: la temperatura corporal dels rèptils és variable.`,
+            options: [
+              `Per assecar les seves brànquies.`,
+              `Perquè la seva temperatura corporal és variable i depèn de l'ambient i de l'exposició al sol per escalfar-se (i també per fer madurar els ous en clots a terra).`,
+              `Perquè volen veure millor els insectes.`
+            ],
+            correct: 1,
+            explain: `Exacte! Com que no generen calor constant, necessiten l'escalfor del sol per activar el seu cos.`
+          },
+          {
+            kicker: `Pas 3 · On viuen i com respiren`,
+            question: `Com respiren gairebé tots els rèptils, fins i tot els aquàtics com la tortuga d'aigua o el cocodril?`,
+            hint: `Pista: agafen l'aire pels orificis nasals.`,
+            options: [
+              `Respiració branquial`,
+              `Respiració cutània`,
+              `Respiració pulmonar`
+            ],
+            correct: 2,
+            explain: `Molt bé! Tenen respiració pulmonar: l'aire entra pels orificis nasals i va als pulmons.`
+          }
+        ],
+        specialTitle: `Regulació tèrmica i diversitat`,
+        specialBody: `Encara que la majoria són terrestres i carnívors (com la serp punta de llança, amb dents per retenir preses senceres), algunes tortugues són herbívores i hi ha rèptils d'aigua (cocodril, tortuga carei, serp d'aigua).`
+      },
+      ocells: {
+        title: `Els ocells`,
+        subtitle: `Ossos lleugers, plomes, temperatura constant, bec sense dents i digestió amb pap i pedrer.`,
+        parts: [
+          { id: `bec_o`, label: `Bec sense dents`, x: 95, y: 88, desc: `Boca sense dents en forma de bec. Trossegen l'aliment o se l'empassen sencer.` },
+          { id: `ull_o`, label: `Ull, parpella i timpà`, x: 132, y: 78, desc: `Dos ulls amb parpelles, dos orificis nasals i membrana del timpà darrere els ulls sota les plomes.` },
+          { id: `ala_o`, label: `Ala (extremitat anterior)`, x: 258, y: 118, desc: `Extremitats anteriors o superiors transformades en ales per volar (en gallines, estruços o pingüins són petites i no volen).` },
+          { id: `plomes_o`, label: `Cos cobert de plomes`, x: 320, y: 135, desc: `Les plomes recobreixen el cos; juntament amb els ossos lleugers faciliten l'enlairament i mantenen la temperatura constant.` },
+          { id: `pota_o`, label: `Pota (extremitat posterior)`, x: 268, y: 202, desc: `Dues potes per caminar, saltar o córrer a terra (i en els ànecs també per nedar).` }
+        ],
+        steps: [
+          {
+            kicker: `Pas 1 · Com són`,
+            question: `Com és l'esquelet dels ocells i la seva temperatura corporal?`,
+            hint: `Pista: pensa en què els cal per poder enlairar-se i volar.`,
+            options: [
+              `Esquelet d'ossos lleugers amb costelles i temperatura constant.`,
+              `Esquelet molt pesant i temperatura variable.`,
+              `No tenen costelles i tenen escates al tronc.`
+            ],
+            correct: 0,
+            explain: `Exacte! Els ossos lleugers redueixen el pes per volar, i les plomes ajuden a conservar la temperatura constant.`
+          },
+          {
+            kicker: `Pas 2 · Com neixen i on viuen`,
+            question: `Per què els ocells (femella o mascle) coven els ous, i com ho fa el pingüí?`,
+            hint: `Pista: els ous necessiten escalfor per madurar.`,
+            options: [
+              `Per protegir-los de la pluja; els pingüins els deixen a la neu.`,
+              `Per donar-los escalfor perquè madurin; els pingüins coven l'ou damunt les potes cobert amb un plec de la pell del ventre.`,
+              `Els coven dins l'aigua.`
+            ],
+            correct: 1,
+            explain: `Correcte! Tots els ocells són ovípars i dels ous neixen els pollets.`
+          },
+          {
+            kicker: `Pas 3 · Què mengen i com digereixen`,
+            question: `Com poden triturar l'aliment els ocells si no tenen dents?`,
+            hint: `Pista: l'aliment passa primer pel pap i després per un òrgan musculós amb pedretes.`,
+            options: [
+              `S'estova al pap i es tritura al pedrer (parets musculoses + pedretes) abans de passar a l'intestí i sortir per la cloaca.`,
+              `El masteguen amb la llengua.`,
+              `Només beuen líquids.`
+            ],
+            correct: 0,
+            explain: `Genial! El pedrer funciona com un molí natural amb pedretes per substituir les dents.`
+          }
+        ],
+        specialTitle: `Recorregut digestiu d'un ocell`,
+        specialBody: `Bec (sense dents) → Esòfag → Pap (on l'aliment s'estova) → Pedrer (parets musculoses amb pedretes que trituren) → Intestí (absorció de nutrients) → Cloaca (expulsió de restes).`
+      },
+      mamifers: {
+        title: `Els mamífers`,
+        subtitle: `Pèl, temperatura constant, llet materna, dents especialitzades i extremitats molt adaptades.`,
+        parts: [
+          { id: `orella_m`, label: `Orella amb timpà`, x: 145, y: 74, desc: `Dues orelles externes dins les quals hi ha la membrana del timpà.` },
+          { id: `boca_m`, label: `Boca amb dents i llengua`, x: 94, y: 122, desc: `Amb les dents masteguen l'aliment: carnívors amb ullals grossos i queixals forts; herbívors amb incisives grosses i esmolades.` },
+          { id: `pel_m`, label: `Cos recobert de pèl`, x: 255, y: 112, desc: `El pèl recobreix el cos i ajuda a mantenir una temperatura corporal constant.` },
+          { id: `ext_m`, label: `Extremitats adaptades`, x: 195, y: 198, desc: `Adaptades al medi: potes per córrer/caminar/saltar, aletes a les balenes/foques, o ales amb membrana als ratpenats.` },
+          { id: `cua_m`, label: `Cua curta i mòbil`, x: 405, y: 128, desc: `La majoria tenen una cua curta i mòbil i columna vertebral del crani a la cua.` }
+        ],
+        steps: [
+          {
+            kicker: `Pas 1 · Com són i com es desplacen`,
+            question: `Com es diferencien les potes dels mamífers terrestres carnívors de les dels herbívors?`,
+            hint: `Pista: pensa en l'estratègia de caça d'un tigre vs la fugida d'una zebra o cérvol.`,
+            options: [
+              `Carnívors: potes potents per velocitat en distàncies curtes (aviat es cansen); herbívors: potes àgils i llargues per córrer llargues distàncies i fugir.`,
+              `Tots els mamífers tenen exactament les mateixes potes.`,
+              `Només els carnívors poden córrer.`
+            ],
+            correct: 0,
+            explain: `Exacte! I els mamífers aquàtics (balena, dofí, foca) tenen extremitats curtes i amples en forma d'aleta, mentre que el ratpenat té dits allargats amb membrana per volar.`
+          },
+          {
+            kicker: `Pas 2 · Com neixen i s'alimenten`,
+            question: `Què tenen en comú tots els mamífers durant els primers mesos de vida, inclòs l'ornitorrinc?`,
+            hint: `Pista: ve de les glàndules mamàries de la mare.`,
+            options: [
+              `Tots neixen d'ous.`,
+              `Mamen llet materna de les glàndules mamàries de la mare.`,
+              `Tots acaben de créixer dins d'una bossa al ventre com el cangur.`
+            ],
+            correct: 1,
+            explain: `Molt bé! Tots mamen llet materna. La majoria són vivípars, els marsupials (cangur, coala) acaben de créixer a la bossa ventral, i l'ornitorrinc és l'excepció ovípara!`
+          },
+          {
+            kicker: `Pas 3 · Respiració i digestió`,
+            question: `Per què els mamífers herbívors tenen un tub digestiu molt més llarg que els carnívors?`,
+            hint: `Pista: els vegetals costen més de digerir que la carn.`,
+            options: [
+              `Per aprofitar millor les substàncies nutritives dels vegetals.`,
+              `Per poder respirar sota l'aigua.`,
+              `Per empassar-se les preses senceres sense mastegar.`
+            ],
+            correct: 0,
+            explain: `Correcte! I tots els mamífers (fins i tot balenes i dofins amb l'espiracle) tenen respiració pulmonar.`
+          }
+        ],
+        specialTitle: `El racó del savi: l'ornitorrinc`,
+        specialBody: `L'ornitorrinc té el cos cobert de pèl i les cries mamen llet materna (per això és un mamífer), però té bec i potes com les de l'ànec i les femelles ponen 2 o 3 ous en galeries subterrànies!`
+      }
+    };
+
+    const ANATOMY_CHALLENGES = [
+      {
+        groupId: `peixos`,
+        title: `Identifica les parts del peix`,
+        pins: [
+          { num: 1, x: 112, y: 112, answer: `Ull sense parpelles` },
+          { num: 2, x: 158, y: 132, answer: `Opercle` },
+          { num: 3, x: 255, y: 60, answer: `Aleta dorsal` },
+          { num: 4, x: 185, y: 158, answer: `Aleta pectoral` },
+          { num: 5, x: 455, y: 125, answer: `Aleta caudal` }
+        ],
+        options: [`Ull sense parpelles`, `Opercle`, `Aleta dorsal`, `Aleta pectoral`, `Aleta caudal`, `Membrana del timpà`]
+      },
+      {
+        groupId: `amfibis`,
+        title: `Identifica les parts de l'amfibi`,
+        pins: [
+          { num: 1, x: 145, y: 88, answer: `Ull amb parpella` },
+          { num: 2, x: 178, y: 102, answer: `Membrana del timpà` },
+          { num: 3, x: 255, y: 112, answer: `Pell lliscosa i humida` },
+          { num: 4, x: 195, y: 175, answer: `Extremitat anterior` },
+          { num: 5, x: 350, y: 168, answer: `Extremitat posterior (salt)` }
+        ],
+        options: [`Ull amb parpella`, `Membrana del timpà`, `Pell lliscosa i humida`, `Extremitat anterior`, `Extremitat posterior (salt)`, `Opercle`]
+      },
+      {
+        groupId: `reptils`,
+        title: `Identifica les parts del rèptil`,
+        pins: [
+          { num: 1, x: 75, y: 122, answer: `Orificis nasals i boca` },
+          { num: 2, x: 148, y: 122, answer: `Coll` },
+          { num: 3, x: 248, y: 118, answer: `Escates soldades` },
+          { num: 4, x: 215, y: 175, answer: `Pota curta` },
+          { num: 5, x: 420, y: 145, answer: `Cua allargada` }
+        ],
+        options: [`Orificis nasals i boca`, `Coll`, `Escates soldades`, `Pota curta`, `Cua allargada`, `Plomes`]
+      },
+      {
+        groupId: `ocells`,
+        title: `Identifica les parts de l'ocell`,
+        pins: [
+          { num: 1, x: 95, y: 88, answer: `Bec sense dents` },
+          { num: 2, x: 132, y: 78, answer: `Ull i timpà` },
+          { num: 3, x: 258, y: 118, answer: `Ala (extremitat anterior)` },
+          { num: 4, x: 320, y: 135, answer: `Plomes` },
+          { num: 5, x: 268, y: 202, answer: `Pota` }
+        ],
+        options: [`Bec sense dents`, `Ull i timpà`, `Ala (extremitat anterior)`, `Plomes`, `Pota`, `Aleta dorsal`]
+      },
+      {
+        groupId: `mamifers`,
+        title: `Identifica les parts del mamífer`,
+        pins: [
+          { num: 1, x: 145, y: 74, answer: `Orella amb timpà` },
+          { num: 2, x: 94, y: 122, answer: `Boca amb dents i llengua` },
+          { num: 3, x: 255, y: 112, answer: `Pèl` },
+          { num: 4, x: 195, y: 198, answer: `Extremitat adaptada` },
+          { num: 5, x: 405, y: 128, answer: `Cua curta i mòbil` }
+        ],
+        options: [`Orella amb timpà`, `Boca amb dents i llengua`, `Pèl`, `Extremitat adaptada`, `Cua curta i mòbil`, `Bec`]
+      }
+    ];
+
+    const CLASSIFY_ROUNDS = [
+      {
+        id: `respiracio`,
+        title: `Ronda 1 · Tipus de respiració (Exercici 4)`,
+        instruction: `Classifica aquests animals segons el seu tipus de respiració (en estat adult, excepte el capgròs).`,
+        buckets: [
+          { id: `branquial`, label: `Respiració branquial` },
+          { id: `pulmonar`, label: `Respiració pulmonar` },
+          { id: `pulmonar_cutania`, label: `Pulmonar i cutània` }
+        ],
+        items: [
+          { id: `c1`, label: `Sardina`, group: `peixos`, bucket: `branquial` },
+          { id: `c2`, label: `Lluç`, group: `peixos`, bucket: `branquial` },
+          { id: `c3`, label: `Capgròs`, group: `amfibis`, bucket: `branquial` },
+          { id: `c4`, label: `Gripau`, group: `amfibis`, bucket: `pulmonar_cutania` },
+          { id: `c5`, label: `Salamandra`, group: `amfibis`, bucket: `pulmonar_cutania` },
+          { id: `c6`, label: `Granota`, group: `amfibis`, bucket: `pulmonar_cutania` },
+          { id: `c7`, label: `Cocodril`, group: `reptils`, bucket: `pulmonar` },
+          { id: `c8`, label: `Colobra / Sargantana`, group: `reptils`, bucket: `pulmonar` },
+          { id: `c9`, label: `Àguila / Canari`, group: `ocells`, bucket: `pulmonar` },
+          { id: `c10`, label: `Balena / Dofí`, group: `mamifers`, bucket: `pulmonar` },
+          { id: `c11`, label: `Gat / Xai`, group: `mamifers`, bucket: `pulmonar` }
+        ]
+      },
+      {
+        id: `cobertura`,
+        title: `Ronda 2 · Cobertura del cos`,
+        instruction: `Classifica cada exemple segons com té recobert el cos.`,
+        buckets: [
+          { id: `esc_ind`, label: `Escates independents` },
+          { id: `pell_nua`, label: `Pell nua i humida` },
+          { id: `esc_sol`, label: `Escates soldades` },
+          { id: `plomes`, label: `Plomes` },
+          { id: `pel`, label: `Pèl` }
+        ],
+        items: [
+          { id: `k1`, label: `Truita`, group: `peixos`, bucket: `esc_ind` },
+          { id: `k2`, label: `Llenguado`, group: `peixos`, bucket: `esc_ind` },
+          { id: `k3`, label: `Tritó`, group: `amfibis`, bucket: `pell_nua` },
+          { id: `k4`, label: `Granota`, group: `amfibis`, bucket: `pell_nua` },
+          { id: `k5`, label: `Serp punta de llança`, group: `reptils`, bucket: `esc_sol` },
+          { id: `k6`, label: `Tortuga carei`, group: `reptils`, bucket: `esc_sol` },
+          { id: `k7`, label: `Blauet`, group: `ocells`, bucket: `plomes` },
+          { id: `k8`, label: `Pingüí`, group: `ocells`, bucket: `plomes` },
+          { id: `k9`, label: `Ratpenat`, group: `mamifers`, bucket: `pel` },
+          { id: `k10`, label: `Ornitorrinc`, group: `mamifers`, bucket: `pel` }
+        ]
+      },
+      {
+        id: `naixement`,
+        title: `Ronda 3 · Manera de néixer`,
+        instruction: `Classifica aquests vertebrats en ovípars, ovovivípars o vivípars.`,
+        buckets: [
+          { id: `ovipar`, label: `Ovípars (ous externs)` },
+          { id: `ovovivipar`, label: `Ovovivípars (bossa interna)` },
+          { id: `vivipar`, label: `Vivípars (ventre mare)` }
+        ],
+        items: [
+          { id: `n1`, label: `Truita`, group: `peixos`, bucket: `ovipar` },
+          { id: `n2`, label: `Peix guppy`, group: `peixos`, bucket: `ovovivipar` },
+          { id: `n3`, label: `Salamandra`, group: `amfibis`, bucket: `ovipar` },
+          { id: `n4`, label: `Cocodril`, group: `reptils`, bucket: `ovipar` },
+          { id: `n5`, label: `Ànec collverd`, group: `ocells`, bucket: `ovipar` },
+          { id: `n6`, label: `Ornitorrinc`, group: `mamifers`, bucket: `ovipar` },
+          { id: `n7`, label: `Cangur / Zebra`, group: `mamifers`, bucket: `vivipar` },
+          { id: `n8`, label: `Balena / Ximpanzé`, group: `mamifers`, bucket: `vivipar` }
+        ]
+      }
+    ];
+
+    const MATCH_BLOCKS = [
+      {
+        id: `limbs`,
+        title: `Bloc A · Relaciona cada grup amb les seves extremitats (Exercici 5)`,
+        left: [
+          { id: `l1`, label: `Peixos`, group: `peixos` },
+          { id: `l2`, label: `Amfibis`, group: `amfibis` },
+          { id: `l3`, label: `Rèptils`, group: `reptils` },
+          { id: `l4`, label: `Ocells`, group: `ocells` },
+          { id: `l5`, label: `Mamífers`, group: `mamifers` }
+        ],
+        right: [
+          { id: `r1`, label: `Les extremitats anteriors o superiors han esdevingut ales i les posteriors o inferiors, potes.`, matchLeft: `l4` },
+          { id: `r2`, label: `Normalment tenen quatre potes (i en aquàtics són aletes; en ratpenats, ales).`, matchLeft: `l5` },
+          { id: `r3`, label: `Quan són adults tenen quatre potes.`, matchLeft: `l2` },
+          { id: `r4`, label: `Tenen les extremitats convertides en aletes.`, matchLeft: `l1` },
+          { id: `r5`, label: `Alguns tenen quatre potes curtes i d'altres, cap.`, matchLeft: `l3` }
+        ]
+      },
+      {
+        id: `organs`,
+        title: `Bloc B · Relaciona cada òrgan o procés amb la seva funció`,
+        left: [
+          { id: `o1`, label: `Opercle i brànquies`, group: `peixos` },
+          { id: `o2`, label: `Metamorfosi`, group: `amfibis` },
+          { id: `o3`, label: `Muda`, group: `reptils` },
+          { id: `o4`, label: `Pap i pedrer`, group: `ocells` },
+          { id: `o5`, label: `Espiracle`, group: `mamifers` }
+        ],
+        right: [
+          { id: `ro1`, label: `Canvi de pell rígida que fan els rèptils a mesura que creixen.`, matchLeft: `o3` },
+          { id: `ro2`, label: `Obertura per on balenes i dofins expulsen i agafen aire per als pulmons.`, matchLeft: `o5` },
+          { id: `ro3`, label: `Òrgans dels ocells on s'estova i es tritura l'aliment amb pedretes.`, matchLeft: `o4` },
+          { id: `ro4`, label: `Conjunt de canvis que transforma una larva (capgròs) en adult.`, matchLeft: `o2` },
+          { id: `ro5`, label: `Obertura i membranes vermelles que capten l'oxigen de l'aigua.`, matchLeft: `o1` }
+        ]
+      }
+    ];
+
+    const BLANKS_EXERCISES = [
+      {
+        id: `b1`,
+        parts: [
+          { t: `text`, v: `Una ` },
+          { t: `blank`, id: `b1_1`, ans: `brànquia` },
+          { t: `text`, v: ` és un òrgan que tenen tots els ` },
+          { t: `blank`, id: `b1_2`, ans: `peixos` },
+          { t: `text`, v: ` i les larves dels ` },
+          { t: `blank`, id: `b1_3`, ans: `amfibis` },
+          { t: `text`, v: ` i que els serveix per ` },
+          { t: `blank`, id: `b1_4`, ans: `respirar` },
+          { t: `text`, v: `.` }
+        ]
+      },
+      {
+        id: `b2`,
+        parts: [
+          { t: `text`, v: `La respiració ` },
+          { t: `blank`, id: `b2_1`, ans: `cutània` },
+          { t: `text`, v: ` es produeix a través dels ` },
+          { t: `blank`, id: `b2_2`, ans: `porus` },
+          { t: `text`, v: ` de la pell dels amfibis adults.` }
+        ]
+      },
+      {
+        id: `b3`,
+        parts: [
+          { t: `text`, v: `La respiració ` },
+          { t: `blank`, id: `b3_1`, ans: `pulmonar` },
+          { t: `text`, v: ` es produeix gràcies als pulmons i la tenen els amfibis adults, els ` },
+          { t: `blank`, id: `b3_2`, ans: `rèptils` },
+          { t: `text`, v: `, els ` },
+          { t: `blank`, id: `b3_3`, ans: `ocells` },
+          { t: `text`, v: ` i els ` },
+          { t: `blank`, id: `b3_4`, ans: `mamífers` },
+          { t: `text`, v: `.` }
+        ]
+      },
+      {
+        id: `b4`,
+        parts: [
+          { t: `text`, v: `La balena és un ` },
+          { t: `blank`, id: `b4_1`, ans: `mamífer` },
+          { t: `text`, v: ` i té respiració pulmonar, mentre que el tauró és un ` },
+          { t: `blank`, id: `b4_2`, ans: `peix` },
+          { t: `text`, v: ` i té respiració ` },
+          { t: `blank`, id: `b4_3`, ans: `branquial` },
+          { t: `text`, v: `.` }
+        ]
+      }
+    ];
+
+    const QUIZ_QUESTIONS = [
+      {
+        id: `q1`,
+        group: `ocells`,
+        prompt: `Escriu/tria un exemple per a: «Un vertebrat que té plomes i temperatura constant».`,
+        options: [`Blauet o colom`, `Sargantana`, `Llenguado`, `Gripau`],
+        correct: 0,
+        explain: `Els ocells (com el blauet, el colom, l'òliba o el pingüí) tenen el cos cobert de plomes i temperatura constant.`
+      },
+      {
+        id: `q2`,
+        group: `amfibis`,
+        prompt: `Quin és un exemple de: «Un vertebrat ovípar que té la pell nua i humida»?`,
+        options: [`Truita`, `Granota o salamandra`, `Serp punta de llança`, `Cangur`],
+        correct: 1,
+        explain: `Els amfibis (granota, gripau, salamandra, tritó) són ovípars i tenen pell nua amb glàndules que la humitegen.`
+      },
+      {
+        id: `q3`,
+        group: `reptils`,
+        prompt: `Quin animal correspon a: «Un vertebrat amb el cos cobert d'escates unides (soldades) entre si»?`,
+        options: [`Sardina`, `Cocodril o sargantana`, `Ratpenat`, `Ànec collverd`],
+        correct: 1,
+        explain: `Els rèptils tenen escates soldades entre si (a diferència dels peixos, que les tenen independents).`
+      },
+      {
+        id: `q4`,
+        group: `reptils`,
+        prompt: `Per què de vegades veiem sargantanes prenent el sol damunt d'una roca?`,
+        options: [
+          `Perquè necessiten l'escalfor del sol per regular la seva temperatura corporal variable.`,
+          `Perquè la seva pell humida s'ha d'eixugar per poder respirar.`,
+          `Perquè busquen pedretes per al seu pedrer.`
+        ],
+        correct: 0,
+        explain: `La temperatura del cos dels rèptils és variable i depèn de la temperatura de l'ambient i de l'exposició al sol.`
+      },
+      {
+        id: `q5`,
+        group: `ocells`,
+        prompt: `Per què el pedrer dels ocells té les parets musculoses i hi podem trobar pedretes dins?`,
+        options: [
+          `Per ajudar a triturar els aliments que s'empassen sense mastegar perquè no tenen dents.`,
+          `Per emmagatzemar aire abans de volar.`,
+          `Per incubar els ous dins el cos.`
+        ],
+        correct: 0,
+        explain: `Com que no tenen dents, els ocells estoven l'aliment al pap i el trituren al pedrer amb ajuda de pedretes.`
+      },
+      {
+        id: `q6`,
+        group: `mamifers`,
+        prompt: `Per què els científics consideren que l'ornitorrinc és un mamífer tot i que té bec i pon ous?`,
+        options: [
+          `Perquè viu prop dels rius i neda molt bé.`,
+          `Perquè té el cos cobert de pèl i les cries mamen llet materna.`,
+          `Perquè té temperatura variable com els rèptils.`
+        ],
+        correct: 1,
+        explain: `Segons «El racó del savi», l'ornitorrinc és un mamífer perquè té pèl i les cries mamen, encara que neixin d'ous.`
+      },
+      {
+        id: `q7`,
+        group: `peixos`,
+        prompt: `Quina característica comparteixen tots els peixos ovovivípars, com el guppy?`,
+        options: [
+          `Ponen ous en una bossa a la panxa i, quan esclaten, expulsen les larves a l'aigua.`,
+          `Ponen ous en un clot a la sorra de la platja.`,
+          `Les cries mamen llet materna sota l'aigua.`
+        ],
+        correct: 0,
+        explain: `Els peixos ovovivípars desenvolupen els ous dins d'una bossa a la panxa fins que esclaten i surten les larves.`
+      }
+    ];
+
+    const SUMMARY_TABLE_ROWS = [
+      {
+        dim: `Parts del cos`,
+        peixos: `Cap (sense coll), tronc i cua.`,
+        amfibis: `Cap (sense coll), tronc i cua (en salamandra/tritó; granota/gripau sense cua).`,
+        reptils: `Cap, coll, tronc i cua allargada.`,
+        ocells: `Cap, coll, tronc i cua.`,
+        mamifers: `Cap, coll, tronc i cua generalment curta i mòbil.`
+      },
+      {
+        dim: `Extremitats`,
+        peixos: `Aletes (pectorals, pelvianes, dorsal, anal, caudal).`,
+        amfibis: `4 potes (en granotes, les posteriors més desenvolupades).`,
+        reptils: `Majoria 4 potes curtes (serps: cap pota).`,
+        ocells: `2 ales (anteriors) i 2 potes (posteriors).`,
+        mamifers: `4 extremitats adaptades (potes, aletes en balenes, ales en ratpenats).`
+      },
+      {
+        dim: `Cobertura del cos`,
+        peixos: `Escates independents entre si.`,
+        amfibis: `Pell nua i lliscosa amb glàndules humides.`,
+        reptils: `Escates soldades entre si (tortugues amb closca dura).`,
+        ocells: `Plomes.`,
+        mamifers: `Pèl.`
+      },
+      {
+        dim: `Temperatura del cos`,
+        peixos: `Variable (depèn de l'aigua).`,
+        amfibis: `Variable (depèn de l'ambient/aigua).`,
+        reptils: `Variable (depèn de l'ambient i del sol).`,
+        ocells: `Constant.`,
+        mamifers: `Constant.`
+      },
+      {
+        dim: `Lloc on viuen`,
+        peixos: `Aigua dolça (rius, llacs) o salada (mars, oceans).`,
+        amfibis: `Larves a l'aigua; adults a terra prop de l'aigua.`,
+        reptils: `Majoria terrestres; alguns d'aigua (cocodril, tortuga d'aigua).`,
+        ocells: `Majoria terrestres i aeri; alguns nedadors (ànec).`,
+        mamifers: `Majoria terrestres; alguns aquàtics (balena, dofí) o voladors (ratpenat).`
+      },
+      {
+        dim: `Desplaçament`,
+        peixos: `Nedant gràcies a les aletes.`,
+        amfibis: `Nedant (aigua); reptant o saltant (terra).`,
+        reptils: `Reptant (arrossegant-se) o nedant.`,
+        ocells: `Volant (majoria), caminant, saltant, corrent o nedant.`,
+        mamifers: `Corrent, caminant, saltant, volant o nedant.`
+      },
+      {
+        dim: `Manera de néixer`,
+        peixos: `Majoria ovípars (alevins); alguns ovovivípars (guppy).`,
+        amfibis: `Ovípars (ous a l'aigua → capgrossos → metamorfosi).`,
+        reptils: `Majoria ovípars (ous en clots a terra; fan muda).`,
+        ocells: `Ovípars (coven els ous → pollets).`,
+        mamifers: `Majoria vivípars (mamen llet); excepció ovípara: ornitorrinc.`
+      },
+      {
+        dim: `Alimentació`,
+        peixos: `Carnívors, herbívors o omnívors (dents per retenir).`,
+        amfibis: `Larves herbívores; adults carnívors (llengua enganxosa).`,
+        reptils: `Majoria carnívors; alguns herbívors (tortuga).`,
+        ocells: `Herbívors o carnívors (bec, pap i pedrer).`,
+        mamifers: `Llet materna; adults herbívors, carnívors o omnívors (dents).`
+      },
+      {
+        dim: `Respiració`,
+        peixos: `Branquial (brànquies sota l'opercle).`,
+        amfibis: `Larves: branquial. Adults: pulmonar i cutània.`,
+        reptils: `Pulmonar.`,
+        ocells: `Pulmonar.`,
+        mamifers: `Pulmonar (balenes/dofins per l'espiracle).`
+      }
+    ];
+
+    /* =========================================================================
+       2. ESTAT DE L'APLICACIÓ I PERSISTÈNCIA (notebookAppApi)
+       ========================================================================= */
+    const DEFAULT_STATE = {
+      view: `setup`,
+      config: {
+        studentName: ``,
+        groups: [`peixos`, `amfibis`, `reptils`, `ocells`, `mamifers`],
+        phases: [`phase1`, `phase2`, `phase3`],
+        supportMode: `guided`
+      },
+      currentStep: `f1`,
+      phase1: {
+        priorText: ``,
+        priorChoice: null,
+        priorChecked: false,
+        mythAnswers: {}
+      },
+      phase2: {
+        activeGroup: `peixos`,
+        activeHotspot: `ull`,
+        answers: {},
+        fishWaterFlow: false,
+        amphibianStage: 0,
+        reptileSun: true,
+        birdDigestStep: 0,
+        mammalAdapt: `terrestre`
+      },
+      phase3: {
+        partsGroup: `peixos`,
+        partsAnswers: {},
+        partsChecked: {},
+        classifyRound: 0,
+        classifySelectedAnimal: null,
+        classifyPlacements: {},
+        classifyChecked: {},
+        matchBlock: 0,
+        matchSelectedLeft: null,
+        matchPairs: {},
+        matchChecked: {},
+        blanksActiveWord: null,
+        blanksValues: {},
+        blanksChecked: false,
+        quizAnswers: {},
+        quizChecked: false
+      }
+    };
+
+    let appState = deepClone(DEFAULT_STATE);
+
+    function deepClone(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function mergeState(saved) {
+      const fresh = deepClone(DEFAULT_STATE);
+      if (!saved || typeof saved !== `object`) return fresh;
+      if (saved.view === `setup` || saved.view === `workspace`) fresh.view = saved.view;
+      if (saved.config && typeof saved.config === `object`) {
+        if (typeof saved.config.studentName === `string`) fresh.config.studentName = saved.config.studentName;
+        if (Array.isArray(saved.config.groups) && saved.config.groups.length > 0) fresh.config.groups = saved.config.groups;
+        if (Array.isArray(saved.config.phases) && saved.config.phases.length > 0) fresh.config.phases = saved.config.phases;
+        if (saved.config.supportMode === `guided` || saved.config.supportMode === `autonomous`) {
+          fresh.config.supportMode = saved.config.supportMode;
+        }
+      }
+      if (typeof saved.currentStep === `string`) fresh.currentStep = saved.currentStep;
+      if (saved.phase1) fresh.phase1 = Object.assign(fresh.phase1, saved.phase1);
+      if (saved.phase2) fresh.phase2 = Object.assign(fresh.phase2, saved.phase2);
+      if (saved.phase3) fresh.phase3 = Object.assign(fresh.phase3, saved.phase3);
+      return fresh;
+    }
+
+    async function persistState() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === `function`) {
+          await window.notebookAppApi.setAppState(appState);
+        }
+      } catch (e) {
+        /* Silenci segur fora de l'entorn */
+      }
+    }
+
+    function getActiveSteps() {
+      return STEP_DEFS.filter(function (s) {
+        return appState.config.phases.indexOf(s.phase) !== -1;
+      });
+    }
+
+    function computeProgressSummary() {
+      let earned = 0;
+      let total = 0;
+
+      if (appState.config.phases.indexOf(`phase1`) !== -1) {
+        total += 1 + MYTH_QUESTIONS.length;
+        if (appState.phase1.priorChecked) earned += 1;
+        MYTH_QUESTIONS.forEach(function (m) {
+          if (appState.phase1.mythAnswers[m.id] === m.answer) earned += 1;
+        });
+      }
+
+      if (appState.config.phases.indexOf(`phase2`) !== -1) {
+        appState.config.groups.forEach(function (gid) {
+          const gData = DISCOVERY_DATA[gid];
+          if (!gData) return;
+          gData.steps.forEach(function (st, idx) {
+            total += 1;
+            const key = gid + `_` + idx;
+            if (appState.phase2.answers[key] === st.correct) earned += 1;
+          });
+        });
+      }
+
+      if (appState.config.phases.indexOf(`phase3`) !== -1) {
+        /* Parts */
+        const activeChallenges = ANATOMY_CHALLENGES.filter(function (c) {
+          return appState.config.groups.indexOf(c.groupId) !== -1;
+        });
+        activeChallenges.forEach(function (c) {
+          total += c.pins.length;
+          c.pins.forEach(function (p) {
+            const k = c.groupId + `_` + p.num;
+            if (appState.phase3.partsChecked[c.groupId] && appState.phase3.partsAnswers[k] === p.answer) {
+              earned += 1;
+            }
+          });
+        });
+
+        /* Classify */
+        CLASSIFY_ROUNDS.forEach(function (r) {
+          const filtered = getFilteredClassifyItems(r);
+          total += filtered.length;
+          if (appState.phase3.classifyChecked[r.id]) {
+            const placements = appState.phase3.classifyPlacements[r.id] || {};
+            filtered.forEach(function (it) {
+              if (placements[it.id] === it.bucket) earned += 1;
+            });
+          }
+        });
+
+        /* Match */
+        MATCH_BLOCKS.forEach(function (b) {
+          total += b.left.length;
+          if (appState.phase3.matchChecked[b.id]) {
+            const pairs = appState.phase3.matchPairs[b.id] || {};
+            b.right.forEach(function (r) {
+              if (pairs[r.matchLeft] === r.id) earned += 1;
+            });
+          }
+        });
+
+        /* Blanks */
+        let blankCount = 0;
+        let blankOk = 0;
+        BLANKS_EXERCISES.forEach(function (ex) {
+          ex.parts.forEach(function (pt) {
+            if (pt.t === `blank`) {
+              blankCount += 1;
+              if (appState.phase3.blanksChecked && appState.phase3.blanksValues[pt.id] === pt.ans) {
+                blankOk += 1;
+              }
+            }
+          });
+        });
+        total += blankCount;
+        earned += blankOk;
+
+        /* Quiz */
+        const activeQuiz = getFilteredQuizQuestions();
+        total += activeQuiz.length;
+        if (appState.phase3.quizChecked) {
+          activeQuiz.forEach(function (q) {
+            if (appState.phase3.quizAnswers[q.id] === q.correct) earned += 1;
+          });
+        }
+      }
+
+      const pct = total > 0 ? Math.round((earned / total) * 100) : 0;
+      return { earned: earned, total: total, pct: pct };
+    }
+
+    function getFilteredClassifyItems(round) {
+      const hasGroups = appState.config.groups;
+      const items = round.items.filter(function (it) {
+        return hasGroups.indexOf(it.group) !== -1;
+      });
+      return items.length > 0 ? items : round.items;
+    }
+
+    function getFilteredQuizQuestions() {
+      const items = QUIZ_QUESTIONS.filter(function (q) {
+        return appState.config.groups.indexOf(q.group) !== -1;
+      });
+      return items.length > 0 ? items : QUIZ_QUESTIONS;
+    }
+
+    function refreshIcons() {
+      if (typeof lucide !== `undefined` && typeof lucide.createIcons === `function`) {
+        lucide.createIcons();
+      }
+    }
+
+    /* =========================================================================
+       3. CONFIGURACIÓ INICIAL (SETUP)
+       ========================================================================= */
+    function renderSetupScreen() {
+      const nameInput = document.getElementById(`cfg-name`);
+      if (nameInput) nameInput.value = appState.config.studentName;
+
+      const groupsGrid = document.getElementById(`cfg-groups-grid`);
+      if (groupsGrid) {
+        groupsGrid.innerHTML = VERTEBRATE_GROUPS.map(function (g) {
+          const active = appState.config.groups.indexOf(g.id) !== -1;
+          return `<button type="button" class="toggle-pill" aria-pressed="${active}" onclick="toggleSetupGroup('${g.id}')">
+            <span class="toggle-dot"></span>
+            <span>${g.name}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const phasesList = document.getElementById(`cfg-phases-list`);
+      if (phasesList) {
+        phasesList.innerHTML = PHASE_OPTIONS.map(function (p) {
+          const active = appState.config.phases.indexOf(p.id) !== -1;
+          return `<button type="button" class="phase-check-btn" aria-pressed="${active}" onclick="toggleSetupPhase('${p.id}')">
+            <div>
+              <span class="phase-check-title">${p.title}</span>
+              <span class="phase-check-desc">${p.desc}</span>
+            </div>
+            <span class="badge ${active ? `badge-leaf` : `badge-stone`}">${active ? `Activa` : `Omesa`}</span>
+          </button>`;
+        }).join(``);
+      }
+
+      const gBtn = document.getElementById(`support-guided`);
+      const aBtn = document.getElementById(`support-autonomous`);
+      if (gBtn) gBtn.setAttribute(`aria-pressed`, appState.config.supportMode === `guided` ? `true` : `false`);
+      if (aBtn) aBtn.setAttribute(`aria-pressed`, appState.config.supportMode === `autonomous` ? `true` : `false`);
+
+      const summaryTitle = document.getElementById(`setup-summary-title`);
+      if (summaryTitle) {
+        const gCount = appState.config.groups.length;
+        const pCount = appState.config.phases.length;
+        summaryTitle.textContent = `${gCount} grups · ${pCount} fases seleccionades`;
+      }
+
+      const prog = computeProgressSummary();
+      const progFig = document.getElementById(`setup-progress-figure`);
+      const progCap = document.getElementById(`setup-progress-caption`);
+      const startLabel = document.getElementById(`start-btn-label`);
+      if (progFig) progFig.textContent = `${prog.pct}%`;
+      if (progCap) {
+        progCap.textContent = prog.earned > 0
+          ? `Has completat ${prog.earned} de ${prog.total} elements. Pots reprendre l'activitat o ajustar la configuració.`
+          : `Encara no has començat cap fase. Prem el botó per obrir l'àrea de treball a pantalla completa.`;
+      }
+      if (startLabel) {
+        startLabel.textContent = prog.earned > 0 ? `Continuar l'activitat` : `Començar l'activitat`;
+      }
+
+      const pillsEl = document.getElementById(`setup-selected-pills`);
+      if (pillsEl) {
+        const groupBadges = appState.config.groups.map(function (gid) {
+          const found = VERTEBRATE_GROUPS.find(function (x) { return x.id === gid; });
+          return found ? `<span class="badge badge-ochre">${found.name}</span>` : ``;
+        }).join(``);
+        pillsEl.innerHTML = groupBadges;
+      }
+
+      const valMsg = document.getElementById(`setup-validation-msg`);
+      if (valMsg) valMsg.classList.add(`is-hidden`);
+      refreshIcons();
+    }
+
+    function updateSetupName(val) {
+      appState.config.studentName = val;
+      persistState();
+    }
+
+    function toggleSetupGroup(groupId) {
+      const idx = appState.config.groups.indexOf(groupId);
+      if (idx === -1) {
+        appState.config.groups.push(groupId);
+      } else if (appState.config.groups.length > 1) {
+        appState.config.groups.splice(idx, 1);
+      } else {
+        showSetupError(`Cal mantenir almenys un grup de vertebrats seleccionat.`);
+        return;
+      }
+      if (appState.config.groups.indexOf(appState.phase2.activeGroup) === -1) {
+        appState.phase2.activeGroup = appState.config.groups[0];
+        appState.phase2.activeHotspot = DISCOVERY_DATA[appState.phase2.activeGroup].parts[0].id;
+      }
+      if (appState.config.groups.indexOf(appState.phase3.partsGroup) === -1) {
+        appState.phase3.partsGroup = appState.config.groups[0];
+      }
+      renderSetupScreen();
+      persistState();
+    }
+
+    function selectAllGroups() {
+      appState.config.groups = VERTEBRATE_GROUPS.map(function (g) { return g.id; });
+      renderSetupScreen();
+      persistState();
+    }
+
+    function toggleSetupPhase(phaseId) {
+      const idx = appState.config.phases.indexOf(phaseId);
+      if (idx === -1) {
+        appState.config.phases.push(phaseId);
+      } else if (appState.config.phases.length > 1) {
+        appState.config.phases.splice(idx, 1);
+      } else {
+        showSetupError(`Cal seleccionar com a mínim una fase de l'itinerari.`);
+        return;
+      }
+      renderSetupScreen();
+      persistState();
+    }
+
+    function setSupportMode(mode) {
+      appState.config.supportMode = mode;
+      renderSetupScreen();
+      persistState();
+    }
+
+    function showSetupError(msg) {
+      const el = document.getElementById(`setup-validation-msg`);
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.remove(`is-hidden`);
+    }
+
+    function startWorkspace() {
+      if (appState.config.groups.length === 0 || appState.config.phases.length === 0) {
+        showSetupError(`Selecciona com a mínim un grup i una fase per poder començar.`);
+        return;
+      }
+      const steps = getActiveSteps();
+      const validStep = steps.some(function (s) { return s.id === appState.currentStep; });
+      if (!validStep && steps.length > 0) {
+        appState.currentStep = steps[0].id;
+      }
+      appState.view = `workspace`;
+      applyViewVisibility();
+      renderWorkspace();
+      persistState();
+      window.scrollTo(0, 0);
+    }
+
+    function returnToSetup() {
+      appState.view = `setup`;
+      applyViewVisibility();
+      renderSetupScreen();
+      persistState();
+      window.scrollTo(0, 0);
+    }
+
+    function handleResetProgress(btn) {
+      if (btn.dataset.armed !== `true`) {
+        btn.dataset.armed = `true`;
+        btn.textContent = `Clica una altra vegada per confirmar`;
+        return;
+      }
+      btn.dataset.armed = `false`;
+      btn.textContent = `Reiniciar progrés desat`;
+      const keepConfig = deepClone(appState.config);
+      appState = deepClone(DEFAULT_STATE);
+      appState.config = keepConfig;
+      renderSetupScreen();
+      persistState();
+    }
+
+    function applyViewVisibility() {
+      const setupEl = document.getElementById(`setup-screen`);
+      const wsEl = document.getElementById(`workspace-screen`);
+      if (!setupEl || !wsEl) return;
+      if (appState.view === `workspace`) {
+        setupEl.classList.add(`is-hidden`);
+        wsEl.classList.remove(`is-hidden`);
+      } else {
+        wsEl.classList.add(`is-hidden`);
+        setupEl.classList.remove(`is-hidden`);
+      }
+    }
+
+    /* =========================================================================
+       4. NAVEGACIÓ DE L'ÀREA DE TREBALL
+       ========================================================================= */
+    function isStepCompleted(stepId) {
+      if (stepId === `f1`) {
+        const mythsDone = MYTH_QUESTIONS.every(function (m) { return typeof appState.phase1.mythAnswers[m.id] === `boolean`; });
+        return appState.phase1.priorChecked && mythsDone;
+      }
+      if (stepId === `f2`) {
+        return appState.config.groups.every(function (gid) {
+          const steps = DISCOVERY_DATA[gid].steps;
+          return steps.every(function (st, idx) {
+            return typeof appState.phase2.answers[gid + `_` + idx] === `number`;
+          });
+        });
+      }
+      if (stepId === `f3_parts`) {
+        return appState.config.groups.some(function (gid) { return !!appState.phase3.partsChecked[gid]; });
+      }
+      if (stepId === `f3_classify`) {
+        return CLASSIFY_ROUNDS.some(function (r) { return !!appState.phase3.classifyChecked[r.id]; });
+      }
+      if (stepId === `f3_match`) {
+        return MATCH_BLOCKS.some(function (b) { return !!appState.phase3.matchChecked[b.id]; });
+      }
+      if (stepId === `f3_blanks`) {
+        return !!appState.phase3.blanksChecked;
+      }
+      if (stepId === `f3_quiz`) {
+        return !!appState.phase3.quizChecked;
+      }
+      return false;
+    }
+
+    function goToStep(stepId) {
+      appState.currentStep = stepId;
+      renderWorkspace();
+      persistState();
+      window.scrollTo(0, 0);
+    }
+
+    function renderWorkspace() {
+      const kickerEl = document.getElementById(`ws-kicker`);
+      const titleEl = document.getElementById(`ws-title`);
+      const scoreBadge = document.getElementById(`ws-score-badge`);
+      const modeBadge = document.getElementById(`ws-mode-badge`);
+      const stripEl = document.getElementById(`step-strip-cells`);
+      const mainEl = document.getElementById(`workspace-main`);
+
+      if (!mainEl || !stripEl) return;
+
+      const nameText = appState.config.studentName.trim();
+      if (kickerEl) {
+        kickerEl.textContent = nameText
+          ? `Unitat 1 · Els animals vertebrats · ${nameText}`
+          : `Unitat 1 · Els animals vertebrats`;
+      }
+
+      const prog = computeProgressSummary();
+      if (scoreBadge) scoreBadge.textContent = `${prog.earned}/${prog.total} punts (${prog.pct}%)`;
+      if (modeBadge) {
+        modeBadge.textContent = appState.config.supportMode === `guided` ? `Mode acompanyat` : `Mode autònom`;
+      }
+
+      const activeSteps = getActiveSteps();
+      stripEl.innerHTML = activeSteps.map(function (st) {
+        const isCurrent = st.id === appState.currentStep;
+        const isDone = isStepCompleted(st.id);
+        let cls = `step-cell`;
+        if (isCurrent) cls += ` is-peak`;
+        else if (isDone) cls += ` is-prep`;
+        return `<button type="button" class="${cls}" onclick="goToStep('${st.id}')">${isDone && !isCurrent ? `✓ ` : ``}${st.label}</button>`;
+      }).join(``);
+
+      const cur = appState.currentStep;
+      if (titleEl) {
+        const found = activeSteps.find(function (s) { return s.id === cur; });
+        titleEl.textContent = found ? found.label : `Àrea de treball`;
+      }
+
+      if (cur === `f1`) renderPhase1(mainEl);
+      else if (cur === `f2`) renderPhase2(mainEl);
+      else if (cur === `f3_parts`) renderPhase3Parts(mainEl);
+      else if (cur === `f3_classify`) renderPhase3Classify(mainEl);
+      else if (cur === `f3_match`) renderPhase3Match(mainEl);
+      else if (cur === `f3_blanks`) renderPhase3Blanks(mainEl);
+      else if (cur === `f3_quiz`) renderPhase3Quiz(mainEl);
+      else if (activeSteps.length > 0) {
+        appState.currentStep = activeSteps[0].id;
+        renderWorkspace();
+      }
+      refreshIcons();
+    }
+
+    function renderStageFooter(prevStep, nextStep, nextLabel) {
+      const prevBtn = prevStep
+        ? `<button type="button" class="btn btn-secondary" onclick="goToStep('${prevStep}')">← Pas anterior</button>`
+        : `<span></span>`;
+      const nextBtn = nextStep
+        ? `<button type="button" class="btn btn-primary" onclick="goToStep('${nextStep}')">${nextLabel || `Següent pas →`}</button>`
+        : `<button type="button" class="btn btn-secondary" onclick="returnToSetup()">Tornar a la configuració</button>`;
+      return `<div class="stage-footer">${prevBtn}${nextBtn}</div>`;
+    }
+
+    function getAdjacentSteps() {
+      const steps = getActiveSteps();
+      const idx = steps.findIndex(function (s) { return s.id === appState.currentStep; });
+      return {
+        prev: idx > 0 ? steps[idx - 1].id : null,
+        next: idx !== -1 && idx < steps.length - 1 ? steps[idx + 1].id : null
+      };
+    }
+
+    /* =========================================================================
+       5. FASE 1: QUÈ EN SAPS DE...?
+       ========================================================================= */
+    function renderPhase1(container) {
+      const priorChoices = [
+        `Tots tenen un esquelet ossi intern amb crani i columna vertebral.`,
+        `Tots viuen a terra ferma i respiren sempre per pulmons.`,
+        `Tots neixen d'ous posats fora del cos de la mare.`
+      ];
+      const p1 = appState.phase1;
+      const adj = getAdjacentSteps();
+
+      const mythsHtml = MYTH_QUESTIONS.map(function (m, idx) {
+        const chosen = p1.mythAnswers[m.id];
+        const answered = typeof chosen === `boolean`;
+        const isOk = answered && chosen === m.answer;
+        return `<div class="card" style="background: var(--background); border: var(--border-soft); display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="mono-label">Afirmació ${idx + 1}</span>
+            ${answered ? `<span class="badge ${isOk ? `badge-leaf` : `badge-error`}">${isOk ? `Encertat` : `Revisa-ho`}</span>` : ``}
+          </div>
+          <p><strong>${m.statement}</strong></p>
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-sm ${chosen === true ? (m.answer === true ? `btn-primary` : `btn-ochre`) : `btn-secondary`}" onclick="answerMyth('${m.id}', true)">Cert</button>
+            <button type="button" class="btn btn-sm ${chosen === false ? (m.answer === false ? `btn-primary` : `btn-ochre`) : `btn-secondary`}" onclick="answerMyth('${m.id}', false)">Fals</button>
+          </div>
+          ${answered ? `<div class="feedback-box ${isOk ? `` : `is-warning`}">${m.explain}</div>` : ``}
+        </div>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 1 · Activació de coneixements previs</span>
+            <h2>Què en saps dels animals vertebrats?</h2>
+          </div>
+          <span class="badge badge-ochre">Per començar</span>
+        </div>
+
+        <div class="split-grid">
+          <div class="card is-interactive" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div>
+              <span class="mono-label">Pregunta d'exploració inicial</span>
+              <h3>En què s'assemblen un peix, una granota, una sargantana, un ocell i un mamífer?</h3>
+            </div>
+            <p>Abans d'estudiar cada grup al detall, activa el que ja saps. Pensa en la seva estructura interna i tria la resposta que creguis més encertada.</p>
+
+            <div class="field-group">
+              <label class="field-label" for="prior-notes">Què recordes d'aquests cinc grups? (anotació personal)</label>
+              <textarea id="prior-notes" class="textarea-input" placeholder="Escriu lliurement què tenen en comú o en què es diferencien..." oninput="updatePriorText(this.value)">${escapeHtml(p1.priorText)}</textarea>
+            </div>
+
+            <div class="field-group">
+              <span class="field-label">La característica comuna a tots els vertebrats és:</span>
+              <div class="choice-list">
+                ${priorChoices.map(function (c, i) {
+                  let cls = `choice-btn`;
+                  if (p1.priorChecked) {
+                    if (i === 0) cls += ` is-correct`;
+                    else if (p1.priorChoice === i) cls += ` is-wrong`;
+                  } else if (p1.priorChoice === i) {
+                    cls += ` is-selected`;
+                  }
+                  return `<button type="button" class="${cls}" onclick="selectPriorChoice(${i})">${c}</button>`;
+                }).join(``)}
+              </div>
+            </div>
+
+            <div>
+              <button type="button" class="btn btn-primary" onclick="checkPriorKnowledge()">Comprovar la idea inicial</button>
+            </div>
+
+            ${p1.priorChecked ? `<div class="feedback-box">
+              <strong>Idea clau de la unitat:</strong> Tots els vertebrats (mamífers, ocells, peixos, amfibis i rèptils) comparteixen un <strong>esquelet ossi intern amb crani i columna vertebral</strong>. A partir d'aquesta base comuna, s'han adaptat de maneres molt diferents a l'aigua, la terra i l'aire!
+            </div>` : ``}
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div>
+              <span class="mono-label">Diagnòstic ràpid · Mites o realitats?</span>
+              <h3>Posa a prova les teves intuïcions</h3>
+            </div>
+            <p>Indica si creus que aquestes afirmacions són certes o falses. Després les comprovaràs pas a pas.</p>
+            <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+              ${mythsHtml}
+            </div>
+          </div>
+        </div>
+
+        ${renderStageFooter(adj.prev, adj.next, `Passar al Descobriment guiat →`)}
+      `;
+    }
+
+    function updatePriorText(val) {
+      appState.phase1.priorText = val;
+      persistState();
+    }
+
+    function selectPriorChoice(idx) {
+      appState.phase1.priorChoice = idx;
+      appState.phase1.priorChecked = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function checkPriorKnowledge() {
+      if (appState.phase1.priorChoice === null) {
+        appState.phase1.priorChoice = 0;
+      }
+      appState.phase1.priorChecked = true;
+      renderWorkspace();
+      persistState();
+    }
+
+    function answerMyth(id, val) {
+      appState.phase1.mythAnswers[id] = val;
+      renderWorkspace();
+      persistState();
+    }
+
+    /* =========================================================================
+       6. FASE 2: DESCOBRIMENT GUIAT PAS A PAS + SVG ANATÒMICS
+       ========================================================================= */
+    function buildGroupSVG(groupId, activePartId, pinsOverride) {
+      const data = DISCOVERY_DATA[groupId];
+      const parts = pinsOverride || data.parts;
+
+      let shape = ``;
+      if (groupId === `peixos`) {
+        shape = `
+          <!-- Cos en forma de fus -->
+          <path d="M 65 125 C 100 72, 235 65, 395 105 L 470 72 L 452 125 L 470 178 L 395 145 C 235 185, 100 178, 65 125 Z" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Columna vertebral -->
+          <path d="M 105 125 L 445 125" stroke="var(--tertiary)" stroke-width="3" stroke-dasharray="6 4"/>
+          <!-- Opercle -->
+          <path d="M 162 88 C 176 112, 176 138, 162 162" fill="none" stroke="var(--primary)" stroke-width="3.5"/>
+          <!-- Aleta dorsal -->
+          <path d="M 215 80 L 258 46 L 298 83 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <!-- Aleta pectoral -->
+          <path d="M 176 144 L 210 164 L 180 172 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <!-- Aleta pelviana -->
+          <path d="M 250 170 L 278 198 L 245 188 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <!-- Aleta anal -->
+          <path d="M 330 160 L 358 190 L 372 152 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2"/>
+          <!-- Ull i boca -->
+          <circle cx="112" cy="112" r="9" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="112" cy="112" r="4" fill="var(--on-surface)"/>
+          <path d="M 65 125 L 88 129" stroke="var(--on-surface)" stroke-width="2"/>
+          ${appState.phase2.fishWaterFlow ? `<path d="M 30 125 L 60 125 M 168 118 L 198 106 M 168 134 L 198 144" stroke="var(--data-4)" stroke-width="3" stroke-linecap="round"/>` : ``}
+        `;
+      } else if (groupId === `amfibis`) {
+        shape = `
+          <!-- Granota estil·litzada -->
+          <ellipse cx="252" cy="128" rx="108" ry="56" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <ellipse cx="145" cy="112" rx="46" ry="34" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <!-- Pota anterior -->
+          <path d="M 185 152 L 175 196 L 208 196" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Pota posterior forta per saltar -->
+          <path d="M 320 155 C 365 142, 378 182, 330 198 L 368 205" fill="none" stroke="var(--tertiary)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Ulls sobresortints -->
+          <circle cx="145" cy="88" r="11" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="145" cy="88" r="4.5" fill="var(--on-surface)"/>
+          <!-- Membrana timpà -->
+          <circle cx="178" cy="102" r="8" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <!-- Boca -->
+          <path d="M 102 118 C 122 126, 140 124, 152 120" fill="none" stroke="var(--on-surface)" stroke-width="2"/>
+        `;
+      } else if (groupId === `reptils`) {
+        shape = `
+          <!-- Sargantana estil·litzada amb coll, potes curtes i cua llarga -->
+          <path d="M 68 122 C 88 94, 125 96, 140 116 L 160 116 C 215 95, 295 98, 345 125 C 395 148, 445 155, 488 138 C 445 170, 385 168, 335 148 C 285 158, 215 158, 160 140 L 138 140 C 118 148, 86 146, 68 122 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <!-- Escates soldades (patró) -->
+          <path d="M 195 114 L 210 124 L 195 134 M 225 112 L 240 124 L 225 136 M 255 112 L 270 124 L 255 136 M 285 116 L 300 126 L 285 138" fill="none" stroke="var(--on-tertiary-container)" stroke-width="1.8"/>
+          <!-- Potes curtes -->
+          <path d="M 196 146 L 188 182 L 214 184" fill="none" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 296 148 L 292 184 L 318 184" fill="none" stroke="var(--on-surface)" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Ull i timpà -->
+          <circle cx="110" cy="110" r="7" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="110" cy="110" r="3" fill="var(--on-surface)"/>
+          <circle cx="128" cy="118" r="5" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="1.5"/>
+        `;
+      } else if (groupId === `ocells`) {
+        shape = `
+          <!-- Ocell estil·litzat -->
+          <ellipse cx="265" cy="135" rx="92" ry="52" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Coll i cap -->
+          <circle cx="145" cy="84" r="32" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Bec sense dents -->
+          <path d="M 115 78 L 74 90 L 116 98 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2.5"/>
+          <!-- Ala -->
+          <path d="M 210 112 C 265 82, 345 96, 365 135 C 315 152, 248 152, 210 112 Z" fill="var(--primary-container)" stroke="var(--primary)" stroke-width="2.5"/>
+          <!-- Cua -->
+          <path d="M 352 130 L 442 104 L 446 146 L 352 146 Z" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- Potes -->
+          <path d="M 255 184 L 250 218 M 250 218 L 234 222 M 250 218 L 268 222" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M 285 184 L 285 218 M 285 218 L 270 222 M 285 218 L 302 222" fill="none" stroke="var(--tertiary)" stroke-width="3.5" stroke-linecap="round"/>
+          <!-- Ull -->
+          <circle cx="132" cy="78" r="7" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="132" cy="78" r="3" fill="var(--on-surface)"/>
+        `;
+      } else {
+        shape = `
+          <!-- Mamífer terrestre estil·litzat -->
+          <ellipse cx="265" cy="128" rx="115" ry="52" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Coll i cap -->
+          <circle cx="128" cy="108" r="38" fill="var(--surface-container-high)" stroke="var(--on-surface)" stroke-width="2.5"/>
+          <!-- Orella -->
+          <path d="M 134 74 L 148 48 L 160 80 Z" fill="var(--tertiary-container)" stroke="var(--tertiary)" stroke-width="2"/>
+          <!-- Musell i boca -->
+          <ellipse cx="94" cy="118" rx="18" ry="12" fill="var(--surface-container)" stroke="var(--on-surface)" stroke-width="2"/>
+          <!-- 4 Potes -->
+          <path d="M 190 168 L 185 218 M 218 172 L 218 218 M 310 172 L 310 218 M 340 168 L 348 218" fill="none" stroke="var(--on-surface)" stroke-width="5" stroke-linecap="round"/>
+          <!-- Cua -->
+          <path d="M 378 122 C 408 112, 422 128, 412 145" fill="none" stroke="var(--on-surface)" stroke-width="4" stroke-linecap="round"/>
+          <!-- Ull -->
+          <circle cx="116" cy="98" r="6.5" fill="var(--background)" stroke="var(--on-surface)" stroke-width="2"/>
+          <circle cx="116" cy="98" r="3" fill="var(--on-surface)"/>
+        `;
+      }
+
+      const markers = parts.map(function (pt) {
+        const isPinChallenge = !!pinsOverride;
+        const isActive = !isPinChallenge && pt.id === activePartId;
+        const fill = isActive ? `var(--primary)` : `var(--tertiary)`;
+        const r = isActive ? 14 : 11;
+        const text = isPinChallenge ? pt.num : `•`;
+        return `<g style="cursor: pointer;" ${!isPinChallenge ? `onclick="selectHotspot('${pt.id}')"` : ``}>
+          <circle cx="${pt.x}" cy="${pt.y}" r="${r}" fill="${fill}" stroke="var(--on-primary)" stroke-width="2"/>
+          <text x="${pt.x}" y="${pt.y + 4}" text-anchor="middle" fill="var(--on-primary)" font-family="var(--font-label)" font-size="11" font-weight="700">${text}</text>
+        </g>`;
+      }).join(``);
+
+      return `<svg viewBox="0 0 520 250" role="img" aria-label="Esquema anatòmic de ${DISCOVERY_DATA[groupId].title}">
+        ${shape}
+        ${markers}
+      </svg>`;
+    }
+
+    function renderGroupInteractiveWidget(gid) {
+      const p2 = appState.phase2;
+      if (gid === `peixos`) {
+        return `<div style="display: flex; align-items: center; justify-content: space-between; gap: var(--space-sm); flex-wrap: wrap;">
+          <span class="mono-label">Simulació de respiració branquial</span>
+          <button type="button" class="btn btn-sm ${p2.fishWaterFlow ? `btn-primary` : `btn-secondary`}" onclick="toggleFishFlow()">
+            ${p2.fishWaterFlow ? `Ocultar recorregut de l'aigua` : `Veure com entra i surt l'aigua`}
+          </button>
+        </div>
+        ${p2.fishWaterFlow ? `<p class="feedback-box">L'aigua entra per la <strong>boca</strong>, travessa les <strong>brànquies</strong> (on l'oxigen passa a la sang) i surt per l'<strong>opercle</strong>.</p>` : ``}`;
+      }
+      if (gid === `amfibis`) {
+        const stages = [
+          `1. Ous a l'aigua: les femelles ponen els ous dins l'aigua (ovípars).`,
+          `2. Capgròs (larva): viu a l'aigua, és herbívor i té respiració branquial.`,
+          `3. Metamorfosi: apareixen les potes, es desenvolupen els pulmons (granotes i gripaus perden la cua).`,
+          `4. Adult: viu a terra prop de l'aigua, és carnívor i té respiració pulmonar i cutània.`
+        ];
+        return `<div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span class="mono-label">Passos de la metamorfosi</span>
+          <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+            ${[0, 1, 2, 3].map(function (i) {
+              return `<button type="button" class="btn btn-sm ${p2.amphibianStage === i ? `btn-primary` : `btn-secondary`}" onclick="setAmphibianStage(${i})">Etapa ${i + 1}</button>`;
+            }).join(``)}
+          </div>
+          <p class="feedback-box">${stages[p2.amphibianStage]}</p>
+        </div>`;
+      }
+      if (gid === `reptils`) {
+        return `<div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span class="mono-label">Temperatura corporal variable</span>
+          <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+            <button type="button" class="btn btn-sm ${p2.reptileSun ? `btn-ochre` : `btn-secondary`}" onclick="setReptileSun(true)">Exposició al sol</button>
+            <button type="button" class="btn btn-sm ${!p2.reptileSun ? `btn-primary` : `btn-secondary`}" onclick="setReptileSun(false)">A l'ombra / fred</button>
+          </div>
+          <p class="feedback-box ${p2.reptileSun ? `is-warning` : ``}">
+            ${p2.reptileSun
+              ? `Al sol: la temperatura corporal puja, la sargantana s'activa i els ous en clots a terra maduren amb l'escalfor.`
+              : `A l'ombra: com que la seva temperatura és variable, baixa amb l'ambient i el rèptil queda molt més quiet.`}
+          </p>
+        </div>`;
+      }
+      if (gid === `ocells`) {
+        const steps = [
+          `1. Bec: sense dents, agafa o trosseja l'aliment.`,
+          `2. Pap: bossa on l'aliment empassat s'estova.`,
+          `3. Pedrer: òrgan de parets musculoses amb pedretes que trituren el menjar.`,
+          `4. Intestí i cloaca: l'intestí absorbeix els nutrients i la cloaca expulsa les restes.`
+        ];
+        return `<div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+          <span class="mono-label">Aparell digestiu pas a pas</span>
+          <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+            ${[`Bec`, `Pap`, `Pedrer`, `Intestí`].map(function (lbl, i) {
+              return `<button type="button" class="btn btn-sm ${p2.birdDigestStep === i ? `btn-primary` : `btn-secondary`}" onclick="setBirdDigest(${i})">${lbl}</button>`;
+            }).join(``)}
+          </div>
+          <p class="feedback-box">${steps[p2.birdDigestStep]}</p>
+        </div>`;
+      }
+      const adapts = {
+        terrestre: `Terrestre: potes per córrer (cavall, zebra), caminar (ós, elefant) o saltar (conill, cangur).`,
+        aquatic: `Aquàtic (balena, dofí, foca): extremitats escurçades i eixamplades en aletes; respiren amb pulmons per l'espiracle.`,
+        volador: `Volador (ratpenat): els dits de les extremitats superiors s'allarguen i s'uneixen amb una membrana formant ales.`
+      };
+      return `<div style="display: flex; flex-direction: column; gap: var(--space-xs);">
+        <span class="mono-label">Adaptació de les extremitats</span>
+        <div style="display: flex; gap: var(--space-xs); flex-wrap: wrap;">
+          <button type="button" class="btn btn-sm ${p2.mammalAdapt === `terrestre` ? `btn-primary` : `btn-secondary`}" onclick="setMammalAdapt('terrestre')">Terrestre</button>
+          <button type="button" class="btn btn-sm ${p2.mammalAdapt === `aquatic` ? `btn-primary` : `btn-secondary`}" onclick="setMammalAdapt('aquatic')">Aquàtic</button>
+          <button type="button" class="btn btn-sm ${p2.mammalAdapt === `volador` ? `btn-primary` : `btn-secondary`}" onclick="setMammalAdapt('volador')">Volador</button>
+        </div>
+        <p class="feedback-box">${adapts[p2.mammalAdapt]}</p>
+      </div>`;
+    }
+
+    function renderPhase2(container) {
+      const gid = appState.phase2.activeGroup;
+      const gData = DISCOVERY_DATA[gid] || DISCOVERY_DATA[appState.config.groups[0]];
+      const activePart = gData.parts.find(function (p) { return p.id === appState.phase2.activeHotspot; }) || gData.parts[0];
+      const isGuided = appState.config.supportMode === `guided`;
+      const adj = getAdjacentSteps();
+
+      const groupTabs = appState.config.groups.map(function (id) {
+        const info = VERTEBRATE_GROUPS.find(function (x) { return x.id === id; });
+        const steps = DISCOVERY_DATA[id].steps;
+        const doneCount = steps.filter(function (st, idx) {
+          return appState.phase2.answers[id + `_` + idx] === st.correct;
+        }).length;
+        return `<button type="button" class="group-tab ${id === gid ? `is-active` : ``}" onclick="selectDiscoveryGroup('${id}')">
+          <span>${info.name}</span>
+          <span class="badge ${id === gid ? `badge-ochre` : `badge-stone`}">${doneCount}/${steps.length}</span>
+        </button>`;
+      }).join(``);
+
+      const stepsHtml = gData.steps.map(function (st, idx) {
+        const key = gid + `_` + idx;
+        const chosen = appState.phase2.answers[key];
+        const answered = typeof chosen === `number`;
+        const isOk = answered && chosen === st.correct;
+        return `<div class="card" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="kicker">${st.kicker}</span>
+            ${answered ? `<span class="badge ${isOk ? `badge-leaf` : `badge-error`}">${isOk ? `Comprès` : `Torna-ho a provar`}</span>` : ``}
+          </div>
+          <h3>${st.question}</h3>
+          ${isGuided ? `<p class="mono-label">${st.hint}</p>` : ``}
+          <div class="choice-list">
+            ${st.options.map(function (opt, oIdx) {
+              let cls = `choice-btn`;
+              if (answered) {
+                if (oIdx === st.correct && isOk) cls += ` is-correct`;
+                else if (oIdx === chosen && !isOk) cls += ` is-wrong`;
+              }
+              return `<button type="button" class="${cls}" onclick="answerDiscoveryStep('${gid}', ${idx}, ${oIdx})">${opt}</button>`;
+            }).join(``)}
+          </div>
+          ${isOk ? `<div class="feedback-box">${st.explain}</div>` : ``}
+        </div>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 2 · Descobriment guiat pas a pas</span>
+            <h2>${gData.title}: observa, dedueix i descobreix</h2>
+          </div>
+          <div class="group-tabs">${groupTabs}</div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card is-interactive" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <div>
+              <span class="mono-label">Anatomia interactiva · Clica cada part</span>
+              <p>${gData.subtitle}</p>
+            </div>
+
+            <div class="anatomy-stage">
+              <div class="anatomy-svg-wrap">
+                ${buildGroupSVG(gid, activePart.id, null)}
+              </div>
+              <div class="hotspot-chips">
+                ${gData.parts.map(function (p) {
+                  return `<button type="button" class="hotspot-btn ${p.id === activePart.id ? `is-active` : ``}" onclick="selectHotspot('${p.id}')">${p.label}</button>`;
+                }).join(``)}
+              </div>
+              <div class="feedback-box">
+                <strong>${activePart.label}:</strong> ${activePart.desc}
+              </div>
+            </div>
+
+            ${renderGroupInteractiveWidget(gid)}
+
+            <div class="card is-leaf-highlight" style="padding: var(--space-md);">
+              <span class="mono-label">${gData.specialTitle}</span>
+              <p style="margin-top: var(--space-xs);">${gData.specialBody}</p>
+            </div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            ${stepsHtml}
+          </div>
+        </div>
+
+        ${renderStageFooter(adj.prev, adj.next, `Passar a les activitats de consolidació →`)}
+      `;
+    }
+
+    function selectDiscoveryGroup(gid) {
+      appState.phase2.activeGroup = gid;
+      appState.phase2.activeHotspot = DISCOVERY_DATA[gid].parts[0].id;
+      renderWorkspace();
+      persistState();
+    }
+
+    function selectHotspot(partId) {
+      appState.phase2.activeHotspot = partId;
+      renderWorkspace();
+      persistState();
+    }
+
+    function answerDiscoveryStep(gid, stepIdx, optIdx) {
+      appState.phase2.answers[gid + `_` + stepIdx] = optIdx;
+      renderWorkspace();
+      persistState();
+    }
+
+    function toggleFishFlow() {
+      appState.phase2.fishWaterFlow = !appState.phase2.fishWaterFlow;
+      renderWorkspace();
+      persistState();
+    }
+
+    function setAmphibianStage(i) {
+      appState.phase2.amphibianStage = i;
+      renderWorkspace();
+      persistState();
+    }
+
+    function setReptileSun(val) {
+      appState.phase2.reptileSun = val;
+      renderWorkspace();
+      persistState();
+    }
+
+    function setBirdDigest(i) {
+      appState.phase2.birdDigestStep = i;
+      renderWorkspace();
+      persistState();
+    }
+
+    function setMammalAdapt(mode) {
+      appState.phase2.mammalAdapt = mode;
+      renderWorkspace();
+      persistState();
+    }
+
+    /* =========================================================================
+       7. FASE 3.1: RECONEIXEMENT DE PARTS
+       ========================================================================= */
+    function renderPhase3Parts(container) {
+      const p3 = appState.phase3;
+      const available = ANATOMY_CHALLENGES.filter(function (c) {
+        return appState.config.groups.indexOf(c.groupId) !== -1;
+      });
+      const current = available.find(function (c) { return c.groupId === p3.partsGroup; }) || available[0];
+      const checked = !!p3.partsChecked[current.groupId];
+      const adj = getAdjacentSteps();
+
+      const tabsHtml = available.map(function (c) {
+        const gInfo = VERTEBRATE_GROUPS.find(function (x) { return x.id === c.groupId; });
+        const done = !!p3.partsChecked[c.groupId];
+        return `<button type="button" class="group-tab ${c.groupId === current.groupId ? `is-active` : ``}" onclick="selectPartsGroup('${c.groupId}')">
+          ${done ? `✓ ` : ``}${gInfo.name}
+        </button>`;
+      }).join(``);
+
+      let correctCount = 0;
+      const selectorsHtml = current.pins.map(function (pin) {
+        const key = current.groupId + `_` + pin.num;
+        const val = p3.partsAnswers[key] || ``;
+        const isOk = checked && val === pin.answer;
+        if (isOk) correctCount += 1;
+        return `<div class="field-group">
+          <label class="field-label" for="part-select-${pin.num}">Número ${pin.num} de l'esquema</label>
+          <select id="part-select-${pin.num}" class="select-input" onchange="setPartAnswer('${current.groupId}', ${pin.num}, this.value)">
+            <option value="">— Tria una part anatòmica —</option>
+            ${current.options.map(function (opt) {
+              return `<option value="${escapeHtml(opt)}" ${val === opt ? `selected` : ``}>${opt}</option>`;
+            }).join(``)}
+          </select>
+          ${checked ? `<span class="badge ${isOk ? `badge-leaf` : `badge-error`}">${isOk ? `Correcte` : `Incorrecte · Resposta: ${pin.answer}`}</span>` : ``}
+        </div>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 3 · Activitat 1 de 5</span>
+            <h2>Reconeixement de parts anatòmiques</h2>
+          </div>
+          <div class="group-tabs">${tabsHtml}</div>
+        </div>
+
+        <div class="split-grid">
+          <div class="card is-interactive">
+            <span class="mono-label">${current.title}</span>
+            <div class="anatomy-stage" style="margin-top: var(--space-sm);">
+              <div class="anatomy-svg-wrap">
+                ${buildGroupSVG(current.groupId, null, current.pins)}
+              </div>
+              <p class="mono-label">Observa els números de l'1 al 5 i associa'ls al desplegable corresponent.</p>
+            </div>
+          </div>
+
+          <div class="card" style="display: flex; flex-direction: column; gap: var(--space-md);">
+            <h3>Assigna cada número a la seva part</h3>
+            ${selectorsHtml}
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" onclick="checkParts('${current.groupId}')">Comprovar les parts</button>
+              <button type="button" class="btn btn-secondary" onclick="clearParts('${current.groupId}')">Netejar selecció</button>
+            </div>
+            ${checked ? `<div class="feedback-box ${correctCount === current.pins.length ? `` : `is-warning`}">
+              Has identificat correctament <strong>${correctCount} de ${current.pins.length}</strong> parts d'aquest grup.
+            </div>` : ``}
+          </div>
+        </div>
+
+        ${renderStageFooter(adj.prev, adj.next, `Següent activitat: Classificació →`)}
+      `;
+    }
+
+    function selectPartsGroup(gid) {
+      appState.phase3.partsGroup = gid;
+      renderWorkspace();
+      persistState();
+    }
+
+    function setPartAnswer(gid, num, val) {
+      appState.phase3.partsAnswers[gid + `_` + num] = val;
+      appState.phase3.partsChecked[gid] = false;
+      persistState();
+    }
+
+    function checkParts(gid) {
+      appState.phase3.partsChecked[gid] = true;
+      renderWorkspace();
+      persistState();
+    }
+
+    function clearParts(gid) {
+      const challenge = ANATOMY_CHALLENGES.find(function (c) { return c.groupId === gid; });
+      if (challenge) {
+        challenge.pins.forEach(function (p) {
+          delete appState.phase3.partsAnswers[gid + `_` + p.num];
+        });
+      }
+      appState.phase3.partsChecked[gid] = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    /* =========================================================================
+       8. FASE 3.2: CLASSIFICACIÓ PER CRITERIS
+       ========================================================================= */
+    function renderPhase3Classify(container) {
+      const p3 = appState.phase3;
+      const round = CLASSIFY_ROUNDS[p3.classifyRound] || CLASSIFY_ROUNDS[0];
+      const items = getFilteredClassifyItems(round);
+      const placements = p3.classifyPlacements[round.id] || {};
+      const checked = !!p3.classifyChecked[round.id];
+      const adj = getAdjacentSteps();
+
+      const roundTabs = CLASSIFY_ROUNDS.map(function (r, idx) {
+        const done = !!p3.classifyChecked[r.id];
+        return `<button type="button" class="group-tab ${idx === p3.classifyRound ? `is-active` : ``}" onclick="selectClassifyRound(${idx})">
+          ${done ? `✓ ` : ``}Ronda ${idx + 1}
+        </button>`;
+      }).join(``);
+
+      const unplaced = items.filter(function (it) { return !placements[it.id]; });
+
+      const poolHtml = unplaced.length > 0
+        ? unplaced.map(function (it) {
+            const picked = p3.classifySelectedAnimal === it.id;
+            return `<button type="button" class="animal-token ${picked ? `is-picked` : ``}" onclick="pickClassifyAnimal('${it.id}')">${it.label}</button>`;
+          }).join(``)
+        : `<span class="mono-label">Tots els animals estan col·locats. Prem «Comprovar classificació»!</span>`;
+
+      let okCount = 0;
+      const bucketsHtml = round.buckets.map(function (b) {
+        const inside = items.filter(function (it) { return placements[it.id] === b.id; });
+        const chipsHtml = inside.map(function (it) {
+          const isOk = checked && it.bucket === b.id;
+          const isBad = checked && it.bucket !== b.id;
+          if (isOk) okCount += 1;
+          let cls = `animal-token`;
+          if (isOk) cls += ` is-ok`;
+          else if (isBad) cls += ` is-bad`;
+          return `<button type="button" class="${cls}" onclick="unplaceClassifyAnimal('${round.id}', '${it.id}')" title="Clica per treure'l del contenidor">
+            ${it.label} ${isOk ? `✓` : (isBad ? `✕` : `×`)}
+          </button>`;
+        }).join(``);
+
+        return `<div class="bucket-card" role="button" tabindex="0" onclick="placeInBucket('${round.id}', '${b.id}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();placeInBucket('${round.id}','${b.id}');}">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-xs);">
+            <strong>${b.label}</strong>
+            <span class="badge badge-stone">${inside.length}</span>
+          </div>
+          <div class="bucket-items" onclick="event.stopPropagation();">${chipsHtml}</div>
+          ${p3.classifySelectedAnimal ? `<span class="mono-label" style="color: var(--primary);">Clica aquí per posar-hi l'animal</span>` : ``}
+        </div>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 3 · Activitat 2 de 5</span>
+            <h2>Classificació d'animals vertebrats</h2>
+          </div>
+          <div class="group-tabs">${roundTabs}</div>
+        </div>
+
+        <div class="card is-interactive" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <h3>${round.title}</h3>
+            <p>${round.instruction}</p>
+            <p class="mono-label" style="margin-top: var(--space-xs);">Com funciona: 1) Clica un animal del banc inferior · 2) Clica la categoria on correspon (per treure'l, clica sobre l'animal dins la categoria).</p>
+          </div>
+
+          <div class="classify-pool">${poolHtml}</div>
+
+          <div class="bucket-grid">${bucketsHtml}</div>
+
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" onclick="checkClassify('${round.id}')">Comprovar classificació</button>
+            <button type="button" class="btn btn-secondary" onclick="resetClassify('${round.id}')">Reiniciar ronda</button>
+          </div>
+
+          ${checked ? `<div class="feedback-box ${okCount === items.length ? `` : `is-warning`}">
+            Resultat: <strong>${okCount} de ${items.length}</strong> animals classificats correctament. ${okCount < items.length ? `Clica els marcats en vermell per treure'ls i tornar-los a situar!` : `Molt bona feina!`}
+          </div>` : ``}
+        </div>
+
+        ${renderStageFooter(adj.prev, adj.next, `Següent activitat: Associació →`)}
+      `;
+    }
+
+    function selectClassifyRound(idx) {
+      appState.phase3.classifyRound = idx;
+      appState.phase3.classifySelectedAnimal = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    function pickClassifyAnimal(animalId) {
+      appState.phase3.classifySelectedAnimal = appState.phase3.classifySelectedAnimal === animalId ? null : animalId;
+      renderWorkspace();
+    }
+
+    function placeInBucket(roundId, bucketId) {
+      const sel = appState.phase3.classifySelectedAnimal;
+      if (!sel) return;
+      if (!appState.phase3.classifyPlacements[roundId]) appState.phase3.classifyPlacements[roundId] = {};
+      appState.phase3.classifyPlacements[roundId][sel] = bucketId;
+      appState.phase3.classifySelectedAnimal = null;
+      appState.phase3.classifyChecked[roundId] = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function unplaceClassifyAnimal(roundId, animalId) {
+      if (appState.phase3.classifyPlacements[roundId]) {
+        delete appState.phase3.classifyPlacements[roundId][animalId];
+      }
+      appState.phase3.classifyChecked[roundId] = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function checkClassify(roundId) {
+      appState.phase3.classifyChecked[roundId] = true;
+      renderWorkspace();
+      persistState();
+    }
+
+    function resetClassify(roundId) {
+      appState.phase3.classifyPlacements[roundId] = {};
+      appState.phase3.classifyChecked[roundId] = false;
+      appState.phase3.classifySelectedAnimal = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    /* =========================================================================
+       9. FASE 3.3: ASSOCIACIÓ DE COLUMNES
+       ========================================================================= */
+    function renderPhase3Match(container) {
+      const p3 = appState.phase3;
+      const block = MATCH_BLOCKS[p3.matchBlock] || MATCH_BLOCKS[0];
+      const pairs = p3.matchPairs[block.id] || {};
+      const checked = !!p3.matchChecked[block.id];
+      const adj = getAdjacentSteps();
+
+      const blockTabs = MATCH_BLOCKS.map(function (b, idx) {
+        const done = !!p3.matchChecked[b.id];
+        return `<button type="button" class="group-tab ${idx === p3.matchBlock ? `is-active` : ``}" onclick="selectMatchBlock(${idx})">
+          ${done ? `✓ ` : ``}Bloc ${idx + 1}
+        </button>`;
+      }).join(``);
+
+      let okCount = 0;
+      const leftHtml = block.left.map(function (l, i) {
+        const pairedRightId = pairs[l.id];
+        const active = p3.matchSelectedLeft === l.id;
+        const rightObj = block.right.find(function (r) { return r.id === pairedRightId; });
+        const isOk = checked && rightObj && rightObj.matchLeft === l.id;
+        const isBad = checked && (!rightObj || rightObj.matchLeft !== l.id);
+        if (isOk) okCount += 1;
+
+        let cls = `match-card`;
+        if (active) cls += ` is-active`;
+        else if (isOk) cls += ` is-ok`;
+        else if (isBad) cls += ` is-bad`;
+        else if (pairedRightId) cls += ` is-paired`;
+
+        return `<button type="button" class="${cls}" onclick="clickMatchLeft('${block.id}', '${l.id}')">
+          <span>${i + 1}. ${l.label}</span>
+          ${pairedRightId ? `<span class="badge badge-ochre">Enllaçat</span>` : ``}
+        </button>`;
+      }).join(``);
+
+      const rightHtml = block.right.map(function (r) {
+        const linkedLeftId = Object.keys(pairs).find(function (lid) { return pairs[lid] === r.id; });
+        const leftIdx = block.left.findIndex(function (l) { return l.id === linkedLeftId; });
+        const isOk = checked && linkedLeftId === r.matchLeft;
+        const isBad = checked && linkedLeftId && linkedLeftId !== r.matchLeft;
+
+        let cls = `match-card`;
+        if (isOk) cls += ` is-ok`;
+        else if (isBad) cls += ` is-bad`;
+        else if (linkedLeftId) cls += ` is-paired`;
+
+        return `<button type="button" class="${cls}" onclick="clickMatchRight('${block.id}', '${r.id}')">
+          <span>${r.label}</span>
+          ${linkedLeftId ? `<span class="badge badge-leaf">↔ ${leftIdx + 1}</span>` : ``}
+        </button>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 3 · Activitat 3 de 5</span>
+            <h2>Associació de conceptes i característiques</h2>
+          </div>
+          <div class="group-tabs">${blockTabs}</div>
+        </div>
+
+        <div class="card is-interactive" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <h3>${block.title}</h3>
+            <p class="mono-label">Clica un element de l'esquerra i després la descripció corresponent de la dreta.</p>
+          </div>
+
+          <div class="match-columns">
+            <div class="match-list">${leftHtml}</div>
+            <div class="match-list">${rightHtml}</div>
+          </div>
+
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" onclick="checkMatch('${block.id}')">Comprovar parelles</button>
+            <button type="button" class="btn btn-secondary" onclick="resetMatch('${block.id}')">Desfer parelles</button>
+          </div>
+
+          ${checked ? `<div class="feedback-box ${okCount === block.left.length ? `` : `is-warning`}">
+            Has encertat <strong>${okCount} de ${block.left.length}</strong> associacions.
+          </div>` : ``}
+        </div>
+
+        ${renderStageFooter(adj.prev, adj.next, `Següent activitat: Completar frases →`)}
+      `;
+    }
+
+    function selectMatchBlock(idx) {
+      appState.phase3.matchBlock = idx;
+      appState.phase3.matchSelectedLeft = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    function clickMatchLeft(blockId, leftId) {
+      appState.phase3.matchSelectedLeft = appState.phase3.matchSelectedLeft === leftId ? null : leftId;
+      renderWorkspace();
+    }
+
+    function clickMatchRight(blockId, rightId) {
+      const sel = appState.phase3.matchSelectedLeft;
+      if (!appState.phase3.matchPairs[blockId]) appState.phase3.matchPairs[blockId] = {};
+      const pairs = appState.phase3.matchPairs[blockId];
+      if (!sel) {
+        /* Si no hi ha esquerra seleccionada, desenllaça si ja estava emparellat */
+        Object.keys(pairs).forEach(function (k) {
+          if (pairs[k] === rightId) delete pairs[k];
+        });
+        appState.phase3.matchChecked[blockId] = false;
+        renderWorkspace();
+        persistState();
+        return;
+      }
+      Object.keys(pairs).forEach(function (k) {
+        if (pairs[k] === rightId) delete pairs[k];
+      });
+      pairs[sel] = rightId;
+      appState.phase3.matchSelectedLeft = null;
+      appState.phase3.matchChecked[blockId] = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function checkMatch(blockId) {
+      appState.phase3.matchChecked[blockId] = true;
+      renderWorkspace();
+      persistState();
+    }
+
+    function resetMatch(blockId) {
+      appState.phase3.matchPairs[blockId] = {};
+      appState.phase3.matchChecked[blockId] = false;
+      appState.phase3.matchSelectedLeft = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    /* =========================================================================
+       10. FASE 3.4: COMPLETAR FRASES (Exercici 3)
+       ========================================================================= */
+    function getAllBlankWords() {
+      const words = [];
+      BLANKS_EXERCISES.forEach(function (ex) {
+        ex.parts.forEach(function (pt) {
+          if (pt.t === `blank`) words.push(pt.ans);
+        });
+      });
+      /* Ordre fix barrejat perquè no coincideixi seqüencialment */
+      return [
+        `pulmonar`, `brànquia`, `mamífer`, `ocells`, `respirar`, `peixos`,
+        `cutània`, `rèptils`, `branquial`, `porus`, `amfibis`, `mamífers`, `peix`
+      ];
+    }
+
+    function renderPhase3Blanks(container) {
+      const p3 = appState.phase3;
+      const bankWords = getAllBlankWords();
+      const usedWords = Object.values(p3.blanksValues);
+      const checked = !!p3.blanksChecked;
+      const adj = getAdjacentSteps();
+
+      const bankHtml = bankWords.map(function (w) {
+        const usedCount = usedWords.filter(function (u) { return u === w; }).length;
+        const maxCount = bankWords.filter(function (x) { return x === w; }).length;
+        const disabled = usedCount >= maxCount;
+        const active = p3.blanksActiveWord === w;
+        return `<button type="button" class="bank-chip ${active ? `is-active` : ``}" ${disabled ? `disabled` : ``} onclick="selectBankWord('${w}')">${w}</button>`;
+      }).join(``);
+
+      let totalBlanks = 0;
+      let okBlanks = 0;
+      const sentencesHtml = BLANKS_EXERCISES.map(function (ex, idx) {
+        const inner = ex.parts.map(function (pt) {
+          if (pt.t === `text`) return pt.v;
+          totalBlanks += 1;
+          const val = p3.blanksValues[pt.id] || ``;
+          const isOk = checked && val === pt.ans;
+          const isBad = checked && val !== pt.ans;
+          if (isOk) okBlanks += 1;
+
+          let cls = `blank-slot`;
+          if (isOk) cls += ` is-ok`;
+          else if (isBad) cls += ` is-bad`;
+          else if (val) cls += ` is-filled`;
+
+          return `<button type="button" class="${cls}" aria-label="Buit per completar" onclick="clickBlankSlot('${pt.id}')">${val || `...`}</button>`;
+        }).join(``);
+
+        return `<div class="sentence-card">
+          <span class="mono-label" style="margin-right: var(--space-sm);">Frase ${idx + 1}:</span>${inner}
+        </div>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 3 · Activitat 4 de 5</span>
+            <h2>Completa les frases sobre respiració (Exercici 3)</h2>
+          </div>
+        </div>
+
+        <div class="card is-interactive" style="display: flex; flex-direction: column; gap: var(--space-md);">
+          <div>
+            <span class="mono-label">Banc de paraules · Clica una paraula i després clica el buit de la frase</span>
+            <div class="word-bank" style="margin-top: var(--space-xs);">${bankHtml}</div>
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-sm);">
+            ${sentencesHtml}
+          </div>
+
+          <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary" onclick="checkBlanks()">Comprovar frases</button>
+            <button type="button" class="btn btn-secondary" onclick="resetBlanks()">Buidar tots els espais</button>
+          </div>
+
+          ${checked ? `<div class="feedback-box ${okBlanks === totalBlanks ? `` : `is-warning`}">
+            Has completat correctament <strong>${okBlanks} de ${totalBlanks}</strong> espais en blanc. Clica qualsevol espai ple per buidar-lo i corregir-lo.
+          </div>` : ``}
+        </div>
+
+        ${renderStageFooter(adj.prev, adj.next, `Darrera activitat: Qüestionari i síntesi →`)}
+      `;
+    }
+
+    function selectBankWord(word) {
+      appState.phase3.blanksActiveWord = appState.phase3.blanksActiveWord === word ? null : word;
+      renderWorkspace();
+    }
+
+    function clickBlankSlot(blankId) {
+      if (appState.phase3.blanksValues[blankId] && !appState.phase3.blanksActiveWord) {
+        delete appState.phase3.blanksValues[blankId];
+        appState.phase3.blanksChecked = false;
+        renderWorkspace();
+        persistState();
+        return;
+      }
+      if (appState.phase3.blanksActiveWord) {
+        appState.phase3.blanksValues[blankId] = appState.phase3.blanksActiveWord;
+        appState.phase3.blanksActiveWord = null;
+        appState.phase3.blanksChecked = false;
+        renderWorkspace();
+        persistState();
+      }
+    }
+
+    function checkBlanks() {
+      appState.phase3.blanksChecked = true;
+      renderWorkspace();
+      persistState();
+    }
+
+    function resetBlanks() {
+      appState.phase3.blanksValues = {};
+      appState.phase3.blanksChecked = false;
+      appState.phase3.blanksActiveWord = null;
+      renderWorkspace();
+      persistState();
+    }
+
+    /* =========================================================================
+       11. FASE 3.5: QÜESTIONARI FINAL I TAULA COMPARATIVA DE SÍNTESI
+       ========================================================================= */
+    function renderPhase3Quiz(container) {
+      const p3 = appState.phase3;
+      const questions = getFilteredQuizQuestions();
+      const checked = !!p3.quizChecked;
+      const adj = getAdjacentSteps();
+      const prog = computeProgressSummary();
+
+      let quizOk = 0;
+      const qHtml = questions.map(function (q, idx) {
+        const chosen = p3.quizAnswers[q.id];
+        const isOk = checked && chosen === q.correct;
+        if (isOk) quizOk += 1;
+
+        return `<div class="card" style="display: flex; flex-direction: column; gap: var(--space-sm);">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--space-sm);">
+            <span class="mono-label">Pregunta ${idx + 1}</span>
+            ${checked ? `<span class="badge ${isOk ? `badge-leaf` : `badge-error`}">${isOk ? `Correcte` : `Revisa-ho`}</span>` : ``}
+          </div>
+          <h3>${q.prompt}</h3>
+          <div class="choice-list">
+            ${q.options.map(function (opt, oIdx) {
+              let cls = `choice-btn`;
+              if (checked) {
+                if (oIdx === q.correct) cls += ` is-correct`;
+                else if (oIdx === chosen) cls += ` is-wrong`;
+              } else if (chosen === oIdx) {
+                cls += ` is-selected`;
+              }
+              return `<button type="button" class="${cls}" onclick="selectQuizOption('${q.id}', ${oIdx})">${opt}</button>`;
+            }).join(``)}
+          </div>
+          ${checked ? `<div class="feedback-box ${isOk ? `` : `is-warning`}">${q.explain}</div>` : ``}
+        </div>`;
+      }).join(``);
+
+      const selectedGroupCols = VERTEBRATE_GROUPS.filter(function (g) {
+        return appState.config.groups.indexOf(g.id) !== -1;
+      });
+
+      const tableHeaders = `<tr><th>Característica</th>${selectedGroupCols.map(function (g) { return `<th>${g.name}</th>`; }).join(``)}</tr>`;
+      const tableBody = SUMMARY_TABLE_ROWS.map(function (row) {
+        const cells = selectedGroupCols.map(function (g) { return `<td>${row[g.id]}</td>`; }).join(``);
+        return `<tr><td><strong>${row.dim}</strong></td>${cells}</tr>`;
+      }).join(``);
+
+      container.innerHTML = `
+        <div class="stage-banner">
+          <div>
+            <span class="kicker">Fase 3 · Activitat 5 i Síntesi final</span>
+            <h2>Qüestionari «He après» i taula comparativa</h2>
+          </div>
+        </div>
+
+        <div class="split-grid">
+          <div style="display: flex; flex-direction: column; gap: var(--space-md);">
+            ${qHtml}
+            <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+              <button type="button" class="btn btn-primary" onclick="checkQuiz()">Comprovar qüestionari</button>
+              <button type="button" class="btn btn-secondary" onclick="resetQuiz()">Tornar a intentar</button>
+            </div>
+            ${checked ? `<div class="feedback-box ${quizOk === questions.length ? `` : `is-warning`}">
+              Has encertat <strong>${quizOk} de ${questions.length}</strong> preguntes del qüestionari final!
+            </div>` : ``}
+          </div>
+
+          <div style="display: flex; flex-direction: column; gap: var(--space-lg);">
+            <div class="card is-leaf-highlight" style="display: flex; flex-direction: column; gap: var(--space-md);">
+              <span class="mono-label">Balanç global de la unitat</span>
+              <div class="key-figure">${prog.pct}% completat (${prog.earned}/${prog.total})</div>
+              <p>Aquest resum recull el progrés aconseguit en totes les fases actives del teu itinerari sobre els animals vertebrats.</p>
+              <div style="display: flex; gap: var(--space-sm); flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary" onclick="exportSummaryReport()">
+                  <span data-lucide="download" aria-hidden="true"></span>
+                  <span>Exportar resum (.txt)</span>
+                </button>
+                <button type="button" class="btn btn-secondary" onclick="returnToSetup()">Canviar configuració</button>
+              </div>
+              <p id="export-status-msg" class="mono-label is-hidden"></p>
+            </div>
+
+            <div class="card">
+              <span class="mono-label">Faig memòria · Taula comparativa de la unitat</span>
+              <h3 style="margin-bottom: var(--space-md);">Resum dels grups seleccionats</h3>
+              <div class="table-scroll">
+                <table class="almanac-table">
+                  <thead>${tableHeaders}</thead>
+                  <tbody>${tableBody}</tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        ${renderStageFooter(adj.prev, null, ``)}
+      `;
+    }
+
+    function selectQuizOption(qid, idx) {
+      appState.phase3.quizAnswers[qid] = idx;
+      appState.phase3.quizChecked = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function checkQuiz() {
+      appState.phase3.quizChecked = true;
+      renderWorkspace();
+      persistState();
+    }
+
+    function resetQuiz() {
+      appState.phase3.quizAnswers = {};
+      appState.phase3.quizChecked = false;
+      renderWorkspace();
+      persistState();
+    }
+
+    function exportSummaryReport() {
+      const prog = computeProgressSummary();
+      const name = appState.config.studentName.trim() || `Alumne/a`;
+      const groups = appState.config.groups.map(function (id) {
+        const g = VERTEBRATE_GROUPS.find(function (x) { return x.id === id; });
+        return g ? g.name : id;
+      }).join(`, `);
+      const content = [
+        `UNITAT 1: ELS ANIMALS VERTEBRATS — RESUM D'ACTIVITAT`,
+        `Alumne/a: ${name}`,
+        `Grups treballats: ${groups}`,
+        `Mode: ${appState.config.supportMode === `guided` ? `Acompanyat` : `Autònom`}`,
+        `Puntuació global: ${prog.earned} / ${prog.total} (${prog.pct}%)`,
+        ``,
+        `Nota personal inicial:`,
+        appState.phase1.priorText || `(sense anotació)`,
+        ``,
+        `Contingut basat en la Unitat 1: Els animals vertebrats.`
+      ].join(`\n`);
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === `function`) {
+        window.notebookAppApi.triggerFileDownload({
+          content: content,
+          contentType: `text/plain`,
+          encoding: `UTF-8`,
+          filename: `resum-vertebrats.txt`
+        });
+      }
+      const msgEl = document.getElementById(`export-status-msg`);
+      if (msgEl) {
+        msgEl.textContent = `Resum preparat per a la descàrrega.`;
+        msgEl.classList.remove(`is-hidden`);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, `&amp;`)
+        .replace(/</g, `&lt;`)
+        .replace(/>/g, `&gt;`)
+        .replace(/"/g, `&quot;`)
+        .replace(/'/g, `&#39;`);
+    }
+
+    /* =========================================================================
+       12. INICIALITZACIÓ
+       ========================================================================= */
+    async function initApp() {
+      try {
+        if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === `function`) {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved) {
+            appState = mergeState(saved);
+          }
+        }
+      } catch (e) {
+        appState = deepClone(DEFAULT_STATE);
+      }
+
+      applyViewVisibility();
+      if (appState.view === `workspace`) {
+        renderWorkspace();
+      } else {
+        renderSetupScreen();
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === `function`) {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener(`DOMContentLoaded`, initApp);
+  </script>
+</body>
+</html>
