@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inventors i invents - Activitats</title>
+<style>
+  :root{
+    --bg:#fdf6ec; --card:#ffffff; --primary:#8ecae6; --primary-dark:#219ebc;
+    --accent:#ffb703; --accent-dark:#fb8500; --text:#2b2d42; --muted:#6c757d;
+    --ok:#95d5b2; --ok-dark:#2d6a4f; --bad:#ffadad; --bad-dark:#9d0208;
+    --font-size:18px;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0; font-family:'Segoe UI', Verdana, sans-serif;
+    background:var(--bg); color:var(--text); font-size:var(--font-size);
+    line-height:1.5;
+  }
+  header{
+    background:linear-gradient(135deg,var(--primary),var(--accent));
+    padding:1rem 1.5rem; display:flex; flex-wrap:wrap;
+    align-items:center; justify-content:space-between; gap:.75rem;
+    border-bottom:4px solid var(--primary-dark);
+  }
+  header h1{margin:0; font-size:1.6em;}
+  .toolbar{display:flex; flex-wrap:wrap; gap:.5rem; align-items:center;}
+  button, select{
+    font-size:1em; padding:.5rem .9rem; border-radius:12px;
+    border:2px solid var(--primary-dark); background:var(--card);
+    color:var(--text); cursor:pointer; transition:.15s;
+  }
+  button:hover{background:var(--primary); color:#fff;}
+  button.primary{background:var(--primary-dark); color:#fff;}
+  button.primary:hover{background:#126782;}
+  button.accent{background:var(--accent-dark); color:#fff; border-color:var(--accent-dark);}
+  button.accent:hover{background:#e07000;}
+  main{max-width:1100px; margin:0 auto; padding:1.25rem;}
+  .tabs{display:flex; flex-wrap:wrap; gap:.5rem; margin-bottom:1rem;}
+  .tab{
+    padding:.6rem 1.1rem; border-radius:12px 12px 0 0;
+    background:var(--card); border:2px solid var(--primary-dark);
+    border-bottom:none; cursor:pointer; font-weight:600;
+  }
+  .tab.active{background:var(--primary); color:#fff;}
+  .panel{display:none; background:var(--card); border:2px solid var(--primary-dark);
+    border-radius:0 14px 14px 14px; padding:1.25rem;}
+  .panel.active{display:block;}
+  .grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:1rem;}
+  .card{
+    background:#fff; border:2px solid #e0e0e0; border-radius:14px;
+    padding:1rem; cursor:pointer; transition:.15s;
+    display:flex; flex-direction:column; gap:.4rem;
+  }
+  .card:hover{border-color:var(--primary-dark); transform:translateY(-2px); box-shadow:0 4px 10px rgba(0,0,0,.08);}
+  .card .emoji{font-size:2em;}
+  .card .name{font-weight:700;}
+  .card .inv{color:var(--muted); font-size:.95em;}
+  .mem-card{
+    min-height:110px; display:flex; align-items:center; justify-content:center;
+    text-align:center; font-weight:700; padding:.75rem;
+  }
+  .mem-card.selected{outline:4px solid var(--accent-dark);}
+  .mem-card.matched{background:var(--ok); border-color:var(--ok-dark); cursor:default;}
+  .mem-card.wrong{background:var(--bad); border-color:var(--bad-dark);}
+  .quiz-q{font-size:1.15em; font-weight:700; margin-bottom:.75rem;}
+  .quiz-opt{
+    display:block; width:100%; text-align:left; margin:.4rem 0;
+    padding:.7rem 1rem; border-radius:12px; border:2px solid #ddd;
+    background:#fff; cursor:pointer;
+  }
+  .quiz-opt:hover{border-color:var(--primary-dark);}
+  .quiz-opt.correct{background:var(--ok); border-color:var(--ok-dark);}
+  .quiz-opt.incorrect{background:var(--bad); border-color:var(--bad-dark);}
+  .status{font-weight:700; margin:.5rem 0;}
+  .progress{height:14px; background:#eee; border-radius:8px; overflow:hidden; margin:.5rem 0;}
+  .progress > div{height:100%; background:var(--primary-dark); width:0%; transition:.3s;}
+  .drag-item{
+    display:inline-block; padding:.5rem .9rem; margin:.3rem;
+    background:var(--accent); border-radius:12px; cursor:grab; font-weight:700;
+    border:2px solid var(--accent-dark);
+  }
+  .drop-zone{
+    min-height:80px; border:3px dashed var(--primary-dark); border-radius:14px;
+    padding:.75rem; margin:.5rem 0; background:#f8fdff;
+  }
+  .drop-zone.over{background:#e0f4ff;}
+  .modal{
+    position:fixed; inset:0; background:rgba(0,0,0,.5);
+    display:none; align-items:center; justify-content:center; padding:1rem; z-index:50;
+  }
+  .modal.open{display:flex;}
+  .modal-content{
+    background:#fff; border-radius:16px; max-width:600px; width:100%;
+    max-height:85vh; overflow:auto; padding:1.5rem;
+  }
+  .modal-content h2{margin-top:0;}
+  .small{font-size:.9em; color:var(--muted);}
+  footer{text-align:center; padding:1rem; color:var(--muted); font-size:.9em;}
+  @media print{
+    header, .tabs, .toolbar, footer, .no-print{display:none !important;}
+    .panel{display:block !important; border:none;}
+    body{background:#fff;}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>🔬 Inventors i invents</h1>
+  <div class="toolbar">
+    <label for="fontSize">🔠 Mida:</label>
+    <select id="fontSize">
+      <option value="16px">Petita</option>
+      <option value="18px" selected>Mitjana</option>
+      <option value="22px">Gran</option>
+    </select>
+    <button id="fullscreenBtn" title="Pantalla completa">⛶ Pantalla completa</button>
+    <button id="saveBtn" class="primary">💾 Guardar</button>
+    <button id="loadBtn">📂 Recuperar</button>
+    <button id="printBtn" class="accent">🖨️ Imprimir</button>
+    <button id="sendBtn" class="accent">📧 Enviar</button>
+  </div>
+</header>
+
+<main>
+  <div class="tabs">
+    <button class="tab active" data-tab="learn">📚 Aprendre</button>
+    <button class="tab" data-tab="memory">🧠 Memòria</button>
+    <button class="tab" data-tab="quiz">❓ Quiz</button>
+    <button class="tab" data-tab="drag">🧩 Classifica</button>
+  </div>
+
+  <!-- APRENDRE -->
+  <section class="panel active" id="panel-learn">
+    <p class="small">Clica una targeta per veure la biografia i la utilitat actual de l'invent.</p>
+    <div class="grid" id="learnGrid"></div>
+  </section>
+
+  <!-- MEMÒRIA -->
+  <section class="panel" id="panel-memory">
+    <div class="status" id="memStatus">Emparella cada inventor amb el seu invent.</div>
+    <div class="progress"><div id="memProgress"></div></div>
+    <div class="grid" id="memGrid"></div>
+    <button id="memReset" class="primary">🔄 Reiniciar memòria</button>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="panel" id="panel-quiz">
+    <div class="progress"><div id="quizProgress"></div></div>
+    <div class="status" id="quizStatus"></div>
+    <div class="quiz-q" id="quizQuestion"></div>
+    <div id="quizOptions"></div>
+    <button id="quizNext" class="primary" style="display:none;">➡️ Següent</button>
+    <button id="quizReset">🔄 Reiniciar quiz</button>
+  </section>
+
+  <!-- CLASSIFICA -->
+  <section class="panel" id="panel-drag">
+    <p class="small">Arrossega cada inventor fins al seu invent (o clica inventor i després invent).</p>
+    <div class="status" id="dragStatus"></div>
+    <div class="progress"><div id="dragProgress"></div></div>
+    <div id="dragPool"></div>
+    <div id="dragZones"></div>
+    <button id="dragReset" class="primary">🔄 Reiniciar</button>
+  </section>
+</main>
+
+<footer>Activitats educatives · Dades guardades al navegador (localStorage)</footer>
+
+<!-- MODAL BIOGRAFIA -->
+<div class="modal" id="bioModal">
+  <div class="modal-content">
+    <h2 id="bioTitle"></h2>
+    <p id="bioText"></p>
+    <p id="bioUse"></p>
+    <button class="primary" onclick="closeBio()">Tancar</button>
+  </div>
+</div>
+
+<script>
+/* ============ DADES ============ */
+const INVENTORS = [
+  {id:'arquimedes', name:'Arquimedes', emoji:'⚙️', inv:'Palanca, cargol d\'aigua, miralls ustoris',
+   bio:'Matemàtic i físic grec (287–212 a.C.). Va descobrir el principi de la palanca i el principi d\'Arquimedes.',
+   use:'El cargol d\'Arquimedes s\'usa en bombes i transport de sòlids; el principi de flotabilitat és la base de la navegació.'},
+  {id:'bell', name:'Alexander G. Bell', emoji:'📞', inv:'Telèfon',
+   bio:'Escocès-estatunidenc (1847–1922). Va patentar el telèfon el 1876.',
+   use:'La transmissió elèctrica de la veu és la base de tota la telefonia.'},
+  {id:'braille', name:'Louis Braille', emoji:'👁️', inv:'Escriptura per a cecs',
+   bio:'Francès (1809–1852), cec des dels 3 anys. Va crear el sistema de 6 punts el 1824.',
+   use:'Sistema universal de lectura per a persones cegues.'},
+  {id:'celsius', name:'Anders Celsius', emoji:'🌡️', inv:'Termòmetre centígrado',
+   bio:'Suec (1701–1744). Va proposar l\'escala de 100 graus el 1742.',
+   use:'L\'escala Celsius és l\'estàndard mundial.'},
+  {id:'fahrenheit', name:'Daniel Fahrenheit', emoji:'🌡️', inv:'Termòmetre de mercuri',
+   bio:'Alemany (1686–1736). Va inventar el termòmetre de mercuri (1714).',
+   use:'L\'escala Fahrenheit s\'usa encara als EUA.'},
+  {id:'galileo', name:'Galileo Galilei', emoji:'🔭', inv:'Microscopi i telescopi',
+   bio:'Italià (1564–1642). Va millorar el telescopi (1610) i el microscopi.',
+   use:'Instruments científics fonamentals.'},
+  {id:'franklin', name:'Benjamin Franklin', emoji:'⚡', inv:'Parallamps',
+   bio:'Estatunidenc (1706–1790). Va inventar el parallamps el 1752.',
+   use:'Protegeix edificis de llamps.'},
+  {id:'edison', name:'Thomas Edison', emoji:'💡', inv:'Bombeta, fonògraf, acumulador',
+   bio:'Estatunidenc (1847–1931). Va fer la bombeta comercialment viable.',
+   use:'La bombeta va transformar la vida quotidiana.'},
+  {id:'marconi', name:'Guglielmo Marconi', emoji:'📡', inv:'Ràdio i telegrafia sense fils',
+   bio:'Italià (1874–1937). Primeres transmissions de ràdio (1895).',
+   use:'Base de la ràdio, la TV i les comunicacions sense fils.'},
+  {id:'morse', name:'Samuel Morse', emoji:'📶', inv:'Telègraf i alfabet Morse',
+   bio:'Estatunidenc (1791–1872). Telègraf elèctric (1837).',
+   use:'El codi Morse s\'usa en ràdio amateur i socors.'},
+  {id:'montgolfier', name:'Hermanos Montgolfier', emoji:'🎈', inv:'Globus aerostàtic',
+   bio:'Francesos (1782). Globus d\'aire calent.',
+   use:'Base dels globus aerostàtics.'},
+  {id:'nobel', name:'Alfred Nobel', emoji:'🧨', inv:'Dinamita',
+   bio:'Suec (1833–1896). Va inventar la dinamita (1867).',
+   use:'Explosius industrials; el seu llegat finança els Premis Nobel.'},
+  {id:'siemens', name:'Werner Siemens', emoji:'🚆', inv:'Locomotora elèctrica',
+   bio:'Alemany (1816–1892). Locomotora elèctrica (1879).',
+   use:'Base del transport ferroviari elèctric.'},
+  {id:'stephenson', name:'Georges Stephenson', emoji:'🚂', inv:'Locomotora a vapor',
+   bio:'Anglès (1781–1848). Principal inventor de la locomotora a vapor.',
+   use:'Va iniciar el ferrocarril modern.'},
+  {id:'watt', name:'James Watt', emoji:'⚙️', inv:'Màquina de vapor i martell piló',
+   bio:'Escocès (1736–1819). Màquina de vapor millorada (1800).',
+   use:'Va impulsar la Revolució Industrial.'},
+  {id:'volta', name:'Alessandro Volta', emoji:'🔋', inv:'Pila elèctrica',
+   bio:'Italià (1745–1827). Pila elèctrica (1801).',
+   use:'Base de tots els dispositius elèctrics portàtils.'},
+  {id:'roentgen', name:'Wilhelm Röntgen', emoji:'🩻', inv:'Raigs X',
+   bio:'Alemany (1845–1923). Raigs X (1895).',
+   use:'Radiologia mèdica i industrial.'},
+  {id:'fermi', name:'Enrico Fermi', emoji:'☢️', inv:'Primera pila atòmica',
+   bio:'Italià (1901–1954). Primera pila atòmica (1942).',
+   use:'Energia nuclear.'},
+  {id:'baird', name:'John Logie Baird', emoji:'📺', inv:'Televisió',
+   bio:'Escocès (1888–1946). Un dels inventors de la TV (1926).',
+   use:'Televisió.'},
+  {id:'lumiere', name:'Auguste i Louis Lumière', emoji:'🎬', inv:'Cinematògraf',
+   bio:'Francesos (1895). Cinematògraf.',
+   use:'Cinema.'},
+  {id:'daguerre', name:'Jacques Daguerre', emoji:'📷', inv:'Màquina fotogràfica',
+   bio:'Francès (1787–1851). Màquina fotogràfica amb objectiu (1839).',
+   use:'Fotografia.'},
+  {id:'niepce', name:'Nicéphore Niépce', emoji:'📷', inv:'Fotografia',
+   bio:'Francès (1765–1833). Un dels inventors de la fotografia.',
+   use:'Fotografia.'},
+  {id:'shockley', name:'William Shockley', emoji:'🔌', inv:'Transistors',
+   bio:'Estatunidenc (1910–1989). Transistors (1948).',
+   use:'Base de tota l\'electrònica moderna.'},
+  {id:'geiger', name:'Hans Geiger', emoji:'☢️', inv:'Comptador Geiger',
+   bio:'Alemany (1882–1945). Comptador de radioactivitat (1913).',
+   use:'Detecció de radiació.'},
+  {id:'otto', name:'Otto', emoji:'🚗', inv:'Motor de quatre temps',
+   bio:'Alemany (1877). Motor de quatre temps.',
+   use:'Motors de combustió.'},
+  {id:'diesel', name:'Rudolf Diesel', emoji:'🚛', inv:'Motor dièsel',
+   bio:'Alemany (1858–1913). Motor dièsel (1893).',
+   use:'Motors dièsel.'},
+  {id:'lenoir', name:'Étienne Lenoir', emoji:'🔥', inv:'Motor de gas',
+   bio:'Belga (1822–1900). Motor de gas (1860).',
+   use:'Precursor dels motors moderns.'},
+  {id:'gramme', name:'Zénobe Gramme', emoji:'⚡', inv:'Dínamo',
+   bio:'Belga (1826–1901). Dínamo (1868).',
+   use:'Generació d\'electricitat.'},
+  {id:'papin', name:'Denis Papin', emoji:'♨️', inv:'Màquina de vapor',
+   bio:'Francès (1647–1713). Màquina de vapor (1690).',
+   use:'Precursor de la màquina de vapor.'},
+  {id:'fulton', name:'Robert Fulton', emoji:'🚢', inv:'Vaixell de vapor',
+   bio:'Estatunidenc (1765–1815). Vaixell de vapor (1807).',
+   use:'Navegació a vapor.'},
+  {id:'monturiol', name:'Narcís Monturiol', emoji:'🚤', inv:'Submarí Ictíneo',
+   bio:'Espanyol (1819–1885). Submarí Ictíneo.',
+   use:'Precursor dels submarins.'},
+  {id:'peral', name:'Isaac Peral', emoji:'🚤', inv:'Submarí Peral',
+   bio:'Espanyol (1851–1895). Submarí Peral.',
+   use:'Precursor dels submarins moderns.'},
+  {id:'cierva', name:'Juan de la Cierva', emoji:'🚁', inv:'Autogir',
+   bio:'Espanyol (1896–1936). Autogir, precursor de l\'helicòpter.',
+   use:'Base dels helicòpters.'},
+  {id:'pascal', name:'Blaise Pascal', emoji:'🧮', inv:'Màquina de calcular i premsa hidràulica',
+   bio:'Francès (1623–1662). Màquina de calcular (1641).',
+   use:'Base dels ordinadors i de la hidràulica.'},
+  {id:'reaumur', name:'René-Antoine Réaumur', emoji:'🌡️', inv:'Termòmetre d\'alcohol',
+   bio:'Francès (1683–1757). Termòmetre d\'alcohol (1739).',
+   use:'Escala en desús; va contribuir a la termometria.'},
+  {id:'jacquard', name:'Joseph-Marie Jacquard', emoji:'🧵', inv:'Teler per teixir',
+   bio:'Francès (1752–1834). Teler (1801).',
+   use:'Precursor de la programació (targetes perforades).'},
+  {id:'gutenberg', name:'Gutenberg', emoji:'📜', inv:'Impremta de tipus mòbils',
+   bio:'Alemany (~1400–1468). Impremta (1436).',
+   use:'Base de la difusió massiva del coneixement.'},
+  {id:'henlein', name:'Peter Henlein', emoji:'⌚', inv:'Primer rellotge de butxaca',
+   bio:'Alemany (~1480–1542). Rellotge de butxaca (1510).',
+   use:'Rellotges portàtils.'},
+  {id:'hill', name:'Rowland Hill', emoji:'✉️', inv:'Segell postal',
+   bio:'Anglès (1795–1879). Segell postal (1837).',
+   use:'Sistema postal modern.'},
+  {id:'guillotin', name:'Joseph Guillotin', emoji:'🔪', inv:'Guillotina',
+   bio:'Francès (1738–1814). Guillotina.',
+   use:'Instrument històric.'},
+  {id:'sax', name:'Adolphe Sax', emoji:'🎷', inv:'Saxòfon',
+   bio:'Belga (1814–1894). Saxòfon.',
+   use:'Instrument musical.'},
+  {id:'davinci', name:'Leonardo da Vinci', emoji:'🪁', inv:'Hèlix i màquines voladores',
+   bio:'Italià (1452–1519). Hèlix i màquines voladores.',
+   use:'Precursors de l\'aviació.'},
+  {id:'zeppelin', name:'Fernando von Zeppelin', emoji:'🛩️', inv:'Dirigible rígid',
+   bio:'Alemany (1838–1917). Dirigible rígid (1900).',
+   use:'Navegació aèria.'},
+  {id:'davy', name:'Humphry Davy', emoji:'⛏️', inv:'Làmpada de seguretat per a miners',
+   bio:'Anglès (1778–1829). Làmpada de miner (1816).',
+   use:'Seguretat minera.'},
+  {id:'torricelli', name:'Evangelista Torricelli', emoji:'🌬️', inv:'Baròmetre',
+   bio:'Italià (1608–1647). Baròmetre.',
+   use:'Mesura de la pressió atmosfèrica.'},
+  {id:'hertz', name:'Heinrich Hertz', emoji:'📻', inv:'Oscil·lador d\'ones elèctriques',
+   bio:'Alemany (1857–1894). Oscil·lador d\'ones.',
+   use:'Base de la ràdio i les telecomunicacions.'},
+  {id:'branly', name:'Edward Branly', emoji:'📡', inv:'Telegrafia sense fils',
+   bio:'Francès (1844–1940). Un dels inventors de la telegrafia sense fils.',
+   use:'Precursor de la ràdio.'},
+  {id:'watson', name:'Watson-Watt', emoji:'📡', inv:'Radar',
+   bio:'Escocès (1892–1973). Radar (1935).',
+   use:'Radar.'},
+  {id:'tellier', name:'Carlos Alberto Tellier', emoji:'❄️', inv:'Frigorífic',
+   bio:'Francès (1845–1917). Frigorífic.',
+   use:'Conservació d\'aliments.'},
+  {id:'howe', name:'Elias Howe', emoji:'🧵', inv:'Màquina de cosir',
+   bio:'Estatunidenc (1819–1867). Màquina de cosir.',
+   use:'Indústria tèxtil.'},
+  {id:'senefelder', name:'Luis Senefelder', emoji:'🖨️', inv:'Litografia',
+   bio:'Txec/alemany (1771–1834). Litografia (1796).',
+   use:'Impressió.'},
+  {id:'lebon', name:'Felipe Lebón', emoji:'🔥', inv:'Gas d\'enllumenat',
+   bio:'Francès (1767–1804). Gas d\'enllumenat (1785).',
+   use:'Enllumenat urbà.'},
+  {id:'yale', name:'Yale', emoji:'🔒', inv:'Pany de seguretat',
+   bio:'Estatunidenc (1848). Pany de seguretat.',
+   use:'Seguretat.'},
+  {id:'walton', name:'Walton', emoji:'🧱', inv:'Linòleum',
+   bio:'(1860). Linòleum.',
+   use:'Revestiment de sòls.'},
+  {id:'sissa', name:'Sissa', emoji:'♟️', inv:'Escacs',
+   bio:'Braman indú (segle V). Escacs.',
+   use:'Joc d\'estratègia.'},
+  {id:'armati', name:'Degli Armati', emoji:'👓', inv:'Ulleres de llarga vista',
+   bio:'Italià (1285). Ulleres.',
+   use:'Òptica.'},
+  {id:'fernel', name:'Juan Fernel', emoji:'🚕', inv:'Taxímetre',
+   bio:'Francès (1496–1558). Taxímetre.',
+   use:'Mesura de distàncies.'},
+  {id:'tiron', name:'Tirón', emoji:'✍️', inv:'Taquigrafia',
+   bio:'Llibert de Ciceró. Taquigrafia.',
+   use:'Escriptura ràpida.'},
+  {id:'salmoraighi', name:'Angelo Salmoraighi', emoji:'🔭', inv:'Periscopi',
+   bio:'Italià (1894). Primer periscopi.',
+   use:'Submarins.'},
+  {id:'thomson', name:'William Thomson', emoji:'🛞', inv:'Cambra d\'aire',
+   bio:'Anglès (1824–1907). Cambra d\'aire.',
+   use:'Pneumàtics.'},
+  {id:'chretien', name:'Henri Chrétien', emoji:'🎥', inv:'Cinemascope',
+   bio:'Francès (1879–1956). Cinemascope (1929).',
+   use:'Cinema panoràmic.'},
+  {id:'lacoste', name:'Auguste Lacoste', emoji:'🔊', inv:'Cinema sonor',
+   bio:'Francès (1906). Cinema sonor.',
+   use:'Cinema.'}
+];
+
+/* ============ ESTAT ============ */
+let state = {
+  fontSize: '18px',
+  memMatched: [],
+  quizIndex: 0,
+  quizScore: 0,
+  quizAnswered: [],
+  dragDone: []
+};
+
+/* ============ UTILITATS ============ */
+function $(id){return document.getElementById(id);}
+function shuffle(a){const b=[...a]; for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [b[i],b[j]]=[b[j],b[i]];} return b;}
+
+/* ============ TABS ============ */
+document.querySelectorAll('.tab').forEach(t=>{
+  t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+    t.classList.add('active');
+    $('panel-'+t.dataset.tab).classList.add('active');
+  });
+});
+
+/* ============ MIDA DE LLETRA ============ */
+$('fontSize').addEventListener('change', e=>{
+  state.fontSize = e.target.value;
+  document.documentElement.style.setProperty('--font-size', state.fontSize);
+});
+
+/* ============ PANTALLA COMPLETA ============ */
+$('fullscreenBtn').addEventListener('click', ()=>{
+  if(!document.fullscreenElement){ document.documentElement.requestFullscreen(); }
+  else{ document.exitFullscreen(); }
+});
+
+/* ============ APRENDRE ============ */
+function renderLearn(){
+  const g = $('learnGrid'); g.innerHTML='';
+  INVENTORS.forEach(inv=>{
+    const c = document.createElement('div');
+    c.className='card';
+    c.innerHTML = `<div class="emoji">${inv.emoji}</div>
+      <div class="name">${inv.name}</div>
+      <div class="inv">${inv.inv}</div>`;
+    c.addEventListener('click', ()=>openBio(inv));
+    g.appendChild(c);
+  });
+}
+function openBio(inv){
+  $('bioTitle').textContent = inv.emoji+' '+inv.name;
+  $('bioText').textContent = '📖 '+inv.bio;
+  $('bioUse').textContent = '🛠️ Utilitat actual: '+inv.use;
+  $('bioModal').classList.add('open');
+}
+function closeBio(){ $('bioModal').classList.remove('open'); }
+
+/* ============ MEMÒRIA ============ */
+let memSelected = null;
+function renderMemory(){
+  const g = $('memGrid'); g.innerHTML='';
+  const subset = shuffle(INVENTORS).slice(0,8);
+  const pairs = [];
+  subset.forEach(inv=>{
+    pairs.push({key:inv.id, type:'name', text:inv.emoji+' '+inv.name, id:inv.id});
+    pairs.push({key:inv.id, type:'inv', text:inv.inv, id:inv.id});
+  });
+  const cards = shuffle(pairs);
+  cards.forEach(card=>{
+    const d = document.createElement('div');
+    d.className='card mem-card';
+    d.textContent = card.text;
+    d.dataset.id = card.id;
+    d.dataset.type = card.type;
+    if(state.memMatched.includes(card.id+'|'+card.type)) d.classList.add('matched');
+    d.addEventListener('click', ()=>{
+      if(d.classList.contains('matched')) return;
+      if(memSelected === d){ d.classList.remove('selected'); memSelected=null; return; }
+      if(!memSelected){ memSelected = d; d.classList.add('selected'); return; }
+      // segona selecció
+      if(memSelected.dataset.id === d.dataset.id && memSelected.dataset.type !== d.dataset.type){
+        memSelected.classList.remove('selected');
+        memSelected.classList.add('matched');
+        d.classList.add('matched');
+        state.memMatched.push(memSelected.dataset.id+'|'+memSelected.dataset.type);
+        state.memMatched.push(d.dataset.id+'|'+d.dataset.type);
+        memSelected = null;
+        updateMemProgress();
+      } else {
+        d.classList.add('wrong');
+        const prev = memSelected;
+        prev.classList.remove('selected');
+        setTimeout(()=>{ d.classList.remove('wrong'); prev.classList.remove('wrong'); }, 700);
+        memSelected = null;
+      }
+    });
+    g.appendChild(d);
+  });
+  updateMemProgress();
+}
+function updateMemProgress(){
+  const total = $('memGrid').children.length || 1;
+  const matched = $('memGrid').querySelectorAll('.matched').length;
+  const pct = Math.round(matched/total*100);
+  $('memProgress').style.width = pct+'%';
+  $('memStatus').textContent = matched===total && total>0
+    ? '🎉 Tot emparellat! Molt bé!'
+    : `Emparellats: ${matched}/${total}`;
+}
+$('memReset').addEventListener('click', ()=>{ state.memMatched=[]; memSelected=null; renderMemory(); });
+
+/* ============ QUIZ ============ */
+let quizPool = [];
+function startQuiz(){
+  quizPool = shuffle(INVENTORS).slice(0,10).map(inv=>{
+    const wrong = shuffle(INVENTORS.filter(x=>x.id!==inv.id)).slice(0,3);
+    return {q: `Quin invent va fer ${inv.name}?`, correct: inv.inv, options: shuffle([inv.inv, ...wrong.map(w=>w.inv)])};
+  });
+  state.quizIndex = 0; state.quizScore = 0; state.quizAnswered = [];
+  renderQuiz();
+}
+function renderQuiz(){
+  const q = quizPool[state.quizIndex];
+  if(!q){ $('quizQuestion').textContent='🎉 Quiz completat!'; $('quizOptions').innerHTML='';
+    $('quizStatus').textContent = `Puntuació: ${state.quizScore}/${quizPool.length}`;
+    $('quizNext').style.display='none'; return; }
+  $('quizQuestion').textContent = q.q;
+  $('quizStatus').textContent = `Pregunta ${state.quizIndex+1} de ${quizPool.length} · Puntuació: ${state.quizScore}`;
+  $('quizProgress').style.width = ((state.quizIndex)/quizPool.length*100)+'%';
+  const opts = $('quizOptions'); opts.innerHTML='';
+  q.options.forEach(o=>{
+    const b = document.createElement('button');
+    b.className='quiz-opt'; b.textContent=o;
+    b.addEventListener('click', ()=>{
+      if(state.quizAnswered.includes(state.quizIndex)) return;
+      state.quizAnswered.push(state.quizIndex);
+      if(o===q.correct){ b.classList.add('correct'); state.quizScore++; }
+      else{ b.classList.add('incorrect'); [...opts.children].forEach(x=>{ if(x.textContent===q.correct) x.classList.add('correct'); }); }
+      $('quizNext').style.display='inline-block';
+    });
+    opts.appendChild(b);
+  });
+  $('quizNext').style.display='none';
+}
+$('quizNext').addEventListener('click', ()=>{ state.quizIndex++; renderQuiz(); });
+$('quizReset').addEventListener('click', startQuiz);
+
+/* ============ CLASSIFICA ============ */
+let dragSelected = null;
+function renderDrag(){
+  const subset = shuffle(INVENTORS).slice(0,5);
+  const pool = $('dragPool'); pool.innerHTML='';
+  const zones = $('dragZones'); zones.innerHTML='';
+  state.dragDone = [];
+  subset.forEach(inv=>{
+    const item = document.createElement('span');
+    item.className='drag-item'; item.textContent=inv.emoji+' '+inv.name;
+    item.dataset.id = inv.id;
+    item.addEventListener('click', ()=>{
+      document.querySelectorAll('.drag-item').forEach(x=>x.classList.remove('selected'));
+      item.classList.add('selected'); dragSelected=item;
+    });
+    pool.appendChild(item);
+  });
+  shuffle(subset).forEach(inv=>{
+    const z = document.createElement('div');
+    z.className='drop-zone'; z.textContent='❓ '+inv.inv;
+    z.dataset.id = inv.id;
+    z.addEventListener('click', ()=>{
+      if(!dragSelected) return;
+      if(dragSelected.dataset.id === z.dataset.id){
+        z.textContent = dragSelected.textContent+' ✔️';
+        z.style.background='#d8f3dc';
+        dragSelected.remove(); dragSelected=null;
+        state.dragDone.push(inv.id);
+        updateDragProgress(subset.length);
+      } else {
+        z.style.background='#ffd6d6';
+        setTimeout(()=>z.style.background='#f8fdff', 500);
+      }
+    });
+    zones.appendChild(z);
+  });
+  updateDragProgress(subset.length);
+}
+function updateDragProgress(total){
+  const done = state.dragDone.length;
+  $('dragProgress').style.width = Math.round(done/total*100)+'%';
+  $('dragStatus').textContent = done===total ? '🎉 Tot classificat!' : `Classificats: ${done}/${total}`;
+}
+$('dragReset').addEventListener('click', renderDrag);
+
+/* ============ GUARDAR / RECUPERAR ============ */
+$('saveBtn').addEventListener('click', ()=>{
+  localStorage.setItem('inventors_state', JSON.stringify(state));
+  alert('💾 Sessió guardada!');
+});
+$('loadBtn').addEventListener('click', ()=>{
+  const s = localStorage.getItem('inventors_state');
+  if(!s){ alert('No hi ha cap sessió guardada.'); return; }
+  state = JSON.parse(s);
+  document.documentElement.style.setProperty('--font-size', state.fontSize);
+  $('fontSize').value = state.fontSize;
+  renderMemory(); startQuiz(); renderDrag();
+  alert('📂 Sessió recuperada!');
+});
+
+/* ============ IMPRIMIR ============ */
+$('printBtn').addEventListener('click', ()=>window.print());
+
+/* ============ ENVIAR ============ */
+$('sendBtn').addEventListener('click', ()=>{
+  const resum = `Resultats Inventors:\nMemòria: ${state.memMatched.length} emparellats\nQuiz: ${state.quizScore}/${quizPool.length}\nClassifica: ${state.dragDone.length} correctes`;
+  const mailto = `mailto:?subject=Resultats%20Inventors&body=${encodeURIComponent(resum)}`;
+  window.location.href = mailto;
+});
+
+/* ============ INICIALITZACIÓ ============ */
+renderLearn();
+renderMemory();
+startQuiz();
+renderDrag();
+</script>
+</body>
+</html>
